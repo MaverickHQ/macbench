@@ -14,15 +14,15 @@ from compose import article
 def render(text):
     out = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What was I actually benchmarking? | Harvey Gill</title>
+<title>Would I give a local coding agent the next ticket? | Harvey Gill</title>
 <style>
-body{margin:2.5rem auto;padding:0 6%;max-width:700px;color:#192930;font:clamp(18px,3vw,21px)/1.62 Georgia,serif}
+body{margin:2.5rem auto;padding:0 6%;max-width:730px;color:#192930;font:clamp(18px,3vw,21px)/1.62 Georgia,serif}
 header{border-top:4px solid #00685e;padding-top:14px;font:700 14px system-ui;color:#00685e;letter-spacing:.06em}
 h1,h2{font:700 clamp(34px,6vw,54px)/1.07 Georgia,serif;letter-spacing:-.035em;margin-bottom:.4em}
 h2{font-size:1.65em;margin-top:2em}img{display:block;width:100%;height:auto}
 a{color:#00685e;text-underline-offset:3px}h1+p{color:#526168;margin-top:0}
 h1+p+p{border-left:3px solid #00685e;padding-left:1em}
-p:has(img){margin:2rem -5% 0}p:has(img)+p,p:last-child{font:16px/1.5 system-ui;color:#485f74;border-bottom:1px solid #dce3e4;padding-bottom:16px}
+p:has(img){margin:2rem -5% 0}img{border-radius:8px}h1+p{font:1.12em/1.5 Georgia,serif}article>p:last-child{margin-top:2.5rem} @media print{p:has(img){break-inside:avoid;break-after:avoid}}p:has(img)+p,p:last-child{font:16px/1.5 system-ui;color:#485f74;border-bottom:1px solid #dce3e4;padding-bottom:16px}
 </style><article><header>RESEARCH ESSAYS WITH CODE &nbsp; / &nbsp; Harvey Gill</header>''']
     for block in text.strip().split('\n\n'):
         block = escape(block)

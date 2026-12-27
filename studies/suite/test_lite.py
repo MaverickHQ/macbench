@@ -35,6 +35,16 @@ class Study(unittest.TestCase):
                          {("codex","glm"):4,("codex","glimmer"):10,("opencode","glimmer"):9})
         self.assertEqual([x[2] for x in rows if x[3:5]==("L3","accepted")],["glimmer"]*3)
 
+    def test_elapsed_and_recall(self):
+        import measures
+        import published
+        times = list(measures.elapsed(published.verify()))
+        self.assertEqual([t[1] for t in times],[8,8])
+        self.assertEqual(str(sum(t[2] for t in times)), '5572.42')
+        self.assertEqual(str(sum(t[4] for t in times)), '3312.56')
+        recall = list(measures.direct(lite.baseline.derive()['direct_b']))
+        self.assertEqual(recall[-1], (32768,155.967,39.083))
+
     def test_plan(self):
         freeze_lite.verify_plan()
         with self.assertRaises(ValueError):

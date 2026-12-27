@@ -36,7 +36,7 @@ def verify():
                           tuple(int(x[k]) for k in ('requests','peak_input','output_tokens')),'Telemetry drift')
             data.append(tuple(x[k] for k in ('client','repeat','model','slot','outcome','elapsed_s','review_total')))
     for name,web in [('results.csv',False),('status.html',True)]:
-        r.require(lite.render(data,web)==(HERE/name).read_text(),name+' differs from receipts')
+        r.require(lite.render(data,web,publication=web)==(HERE/name).read_text(),name+' differs from receipts')
     return data
 
 if __name__=='__main__':

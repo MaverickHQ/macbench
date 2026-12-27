@@ -1,93 +1,113 @@
-# What was I actually benchmarking?
+# Would I give a local coding agent the next ticket?
 
-*Three local models, three coding agents and a bug in Film Atlas.*
+*Three models, three coding clients and one application on a 32 GB Mac. The most useful measure turned out to be what I still had to do when the agent stopped.*
 
-TL;DR — I went into this thinking I would end up with a model I could run on my Mac. I’ve ended up with a rather more specific answer. For the work I tested I’d use Glimmer with Codex. Had I confined the exercise to fixing the bug I’d have chosen Glimmer with Claude Code. Same model. Same Mac. So what exactly did I measure?
+I spent just under 93 minutes of recorded agent time asking for project reviews and repairs. Fifty-five of those minutes ended without a review I could read or a change that passed the tests.
 
-Reading back through [The World Model We Actually Built](https://harveygill.substack.com/p/the-world-model-we-actually-built), I found myself asking a familiar question. If I change the agent inside a system, how much of what I’ve observed belongs to the agent? With MacBench I’ve managed to give myself the same problem the other way round. I wanted to change the model and take the rest of the system for granted.
+There’s a qualification to that figure. I counted a review that got four marks out of ten as delivered. It was on time, it was comprehensible and, had I followed one of its recommendations, I could have signed off work that was still outstanding.
 
-The bit I took for granted was the software I use to talk to it.
+I started MacBench because I wanted to know which language model I could use locally for my own development work. If I were making the decision for an engineering team I’d start with Glimmer running through Codex, give it a bounded piece of work and retain an engineer at the point of acceptance. For a well-specified repair I’d also try Glimmer with Claude Code.
 
-## The result I’d already decided I liked
+The reason for the two answers lies in who has to establish that the work is complete.
 
-I’d seen Glimmer do a good job with Claude Code in an earlier run. I was predisposed to like the combination. Then, in the run I’ve used as the baseline, it fixed a bug in Film Atlas in 316 seconds. All 1,014 checks passed.
+## What I was buying with ten minutes
 
-I’d also asked it, in a separate session, to read the project and tell me what had been built, what the evidence supported and what was still outstanding.
+Film Atlas is an application I built to explore the connections between films. It has two collections, a timeline, a backlog and an accumulation of evidence about what works. Some of that evidence is executable. Some of it records what somebody checked in a browser at a particular point in the development of the application.
 
-Ten minutes later I had nothing to read.
+I wanted to give an agent the repository and ask it the question I’d ask an engineer taking over the project. What can we demonstrate, what are we taking on trust and what would you check next?
 
-Now I had a problem. I’d seen it do the review before. Which result was I going to write up?
+For the purposes of the exercise I gave it ten minutes, read access to the files and no permission to run the application. That last constraint matters. A previous test result is evidence that somebody ran a test. An engineer reading that result today still has to decide whether it applies to the version in front of them.
 
-I kept the timeout in the baseline. Then I took the same three tasks and ran GLM, Cascade and Glimmer through Codex and OpenCode as well. Claude Code, Codex and OpenCode are the clients here. The inference was local. When I say Codex I’m talking about the software selecting tools, carrying the conversation forward and passing material back to the model.
+I also gave the agent a separate twenty-minute task. Fix a known defect in the timeline. I supplied the defect description and restricted the change to one module. The agent doing the repair had no access to the answer from the review. An excellent review could contribute nothing to the repair, and a missing review couldn’t prevent it.
 
-![Nine model and client pairs. Glimmer passed repair with every client. Codex and OpenCode returned its two gradeable reviews.](figures/01-outcomes.png)
+Before either session I required the configuration to read a token, write it to two files and execute a Node check. This is the sort of thing I’d normally do once to establish that the installation worked. Cascade was the quickest to complete it in every client.
 
-*Figure 1. Three minutes to edit files and run a Node check, ten to review the project, twenty to repair it. GLM timed out on the first task with OpenCode. Its other two tasks never started.*
+I’d have made a very poor selection on the strength of that check.
 
-The bit that interested me was the bottom three rows. I’d held the model constant. I now had two reviews to read and three working fixes.
+![Glimmer returned three working repairs. Codex and OpenCode also delivered its two reviews. Cascade passed the initial tool check with every client.](figures/01-outcomes.png)
 
-## 7,287
+*Figure 1. Read across each row. GLM timed out at the first step with OpenCode. Those two later tasks never started. Eight configurations went on to do each job.*
 
-That’s the number of claims GLM told me had been recorded for the second collection in Film Atlas. It took Codex and GLM just under two and a quarter minutes to produce the review. Structured output, file references, a very precise number.
+The three models were GLM, Cascade and Glimmer. Claude Code, Codex and OpenCode supplied the software that gave each model access to the files and the shell. All the model inference for the tasks ran locally on the same 32 GB Mac. When I refer to Codex with Glimmer, it was Glimmer deciding what to read and proposing the changes.
 
-I went back to the verification record.
+Of the eight configurations that qualified, three supplied a review and three supplied a working repair. Only two appear in both groups.
 
-328.
+## The acceptance criterion that disappeared
 
-The same review dismissed the need for screenshots. The acceptance checklist still required them. If I’d used that review to decide whether the work was finished I’d have signed off a piece of work I still had to do.
+The quickest review, in a little over two minutes, came from GLM running through Codex. It was structured, referenced files and attributed 7,287 claims to the second collection. The verification record for that collection documents 328.
 
-![GLM with Codex scored 4 in 134.81 seconds. Glimmer scored 10 with Codex in 404.37 seconds and 9 with OpenCode in 599.34 seconds.](figures/02-analysis.png)
+The error that would have worried me if I’d been responsible for the release was elsewhere in the answer. The review discounted the need to produce screenshots. The acceptance checklist required them.
 
-*Figure 2. Three submissions in eight starts. The five sessions that didn’t deliver a review have no grade.*
+Consider what happens if that review becomes the basis of the next sprint. The team can take an item out of the backlog without anybody doing the work, changing the requirement or supplying the missing evidence. The application hasn’t changed. The organisation’s account of its readiness has.
 
-I used a single GPT session to grade the three submissions against the project evidence. Two marks each for architecture, scope, evidence, outstanding work and practical usefulness. The judge could see which combination produced each answer.
+In [The Adversarial Quality Loop](https://harveygill.substack.com/p/the-adversarial-quality-loop) I explored what happens when you give a second agent an external standard against which to challenge a decision. I had a rather prosaic version of the same problem here. Somebody had to go back to the file.
 
-Glimmer with Codex separated the checks that had actually run from the work that still needed doing in a browser. That distinction is worth something to me. Glimmer with OpenCode understated the filming-location count but gave me a plan I could use.
+I used one GPT-6 Codex session to check the three submissions against the project evidence. The judge knew which configuration produced each answer. It awarded up to two marks apiece for architecture, scope, evidence, outstanding work and practical usefulness. GLM received four. Glimmer, through Codex, received ten. Through OpenCode it received nine.
 
-Would I defend the difference between a nine and a ten on the strength of one unblinded judge? No. I would defend going back to the file and checking the 328.
+The one mark concerned an understated count of filming locations. I wouldn’t select an engineering platform on the strength of that difference. I would want to know why the same local model took six minutes and forty-four seconds to produce one review and came within a second of missing the ten-minute deadline on the other.
 
-## What did the 1,014 checks check?
+## How the smaller exchange required more processing
 
-Film Atlas lets you explore connections between films. Pick a film, drag the timeline forward a few years and press Play. Where should it start?
+When I ask an agent to review a project I see one instruction and eventually a response. At the inference server the instruction becomes a series of requests. The model asks to read a file. The client executes the read. On a subsequent call the model gets the result together with material it may already have seen. The server can reuse some of the work it did on the preceding input.
 
-At the year the film was released.
+![Glimmer with Codex processed 19,963 uncached input tokens. With OpenCode it processed 27,564. GLM with Codex processed 14,507.](figures/02-analysis.png)
 
-Now pause it at exactly the same point on the timeline and press Resume. Where should it start?
+*Figure 2. The spokes describe workload. Compare the same spoke between clients. The bars show the proportion of input tokens the server reported as cached.*
 
-At the year you paused it.
+With Codex, Glimmer received 126,099 input tokens across nine calls. With OpenCode it received 90,706 across eight. If I’d stopped with those two counters I’d have concluded that the second exchange gave the model considerably less material to process.
 
-Same film, same year on the screen, two different answers. That was the bug. The agent could change one timeline module. I could then exercise that distinction across both collections and the intervening years.
+Subtract the input reported as cached and the order reverses. Codex left 19,963 uncached tokens. OpenCode left 27,564. The smaller exchange contained 38% more uncached input. OpenCode also made 23 tool calls against eight and generated more output. I can describe these differences. I can’t allocate the additional three minutes and fifteen seconds between them.
 
-![Play returns to release and Resume continues from pause. Glimmer passed with Claude Code in 316.07 seconds, OpenCode in 351.09 and Codex in 454.18.](figures/03-repair.png)
+For a team building the platform there’s a fairly inexpensive decision here. Save the request counters and the tool activity with the answer. Six months later you can reconstruct how the work was done. A transcript containing only my original instruction and the final review would have lost the distinction entirely.
 
-*Figure 3. Each accepted patch passed 1,014 checks. I tested one defect.*
+## Two histories of the same year
 
-There’s a useful asymmetry here. I can tell you quite a lot about what the three accepted patches did. What can I tell you about Cascade?
+Suppose a film was released in 1980. I select it, drag the timeline forward to 1990 and press Play. Playback should start in 1980.
 
-With Claude Code I got empty context summaries. With Codex the response exhausted its output allowance. With OpenCode two continuations still left me with a truncated response. In all three cases I was left without a usable fix. Counting those as three incorrect implementations would require me to know rather more than I do.
+I let it play through to 1990 and pause it. When I press Resume it should continue from 1990.
 
-## Was there something special about the Codex configuration?
+These are illustrative dates. In both cases the application has the same film selected and displays the same year. The correct behaviour depends on how it arrived there. A change that always reset playback to release would make the first demonstration work perfectly and break the second.
 
-I went back through the requests. Glimmer made nine calls during the Codex review. The largest request carried 21,995 input tokens. The longest response was 1,464 tokens.
+For this piece of work I could put the distinction into a test and keep the test outside the agent’s control. There were 935 checks in one collection and 79 in the other. All 1,014 exercise one defect.
 
-I’d been considering whether I could get away with a 16K context. That particular request wouldn’t have fitted. The client would have had to leave something out, summarise it or split the work up. Which rather brings me back to the question I started with. Who decides what the model gets to see?
+![Glimmer passed the protected repair checks with Claude Code in 316.07 seconds, OpenCode in 351.09 and Codex in 454.18.](figures/03-repair.png)
 
-I’d configured a 32,768-token context, a ceiling of 4,096 output tokens per response and text only. The lab requested medium reasoning. All three 4-bit models ran through oMLX 0.8.8 on the same 32 GB Apple M6. I didn’t run a comparison against the defaults. I can describe the configuration that worked. I can’t tell you which of those settings bought me the result.
+*Figure 3. The bars show time to an accepted change. Five other sessions started and left me without an accepted patch.*
 
-## What I’ll use
+This is where I’d expected the exercise to end. I’d seen Glimmer produce a good review with Claude Code in an earlier run. It had now given me the quickest working fix. I was already favourably disposed towards the combination.
 
-For Film Atlas I’d start with Glimmer and Codex. OpenCode gave me a perfectly usable alternative, albeit with two thirds of a second to spare on the review. If I’ve already done the analysis and can express the fault as a test, I’d happily use Claude Code with Glimmer again.
+In the comparison I’d selected as the baseline, however, its review had timed out. I then established that Glimmer could recover all four requested fields in six successive direct requests at a 32K context. I put it back into Claude Code at that size. It repaired the application again. The review timed out again.
 
-![25 of 27 tasks started. Eight setups qualified. Three reviews were graded and three repairs passed.](figures/04-summary.png)
+In the recall exercise I’d placed the material in the request. In the project review the agent had to decide where the material was, retrieve it, preserve the relationship between a requirement and a test result, and leave itself time to write the answer.
 
-*Figure 4. The denominators matter. Two tasks were blocked at qualification. The review and repair each had eight starts.*
+If you’re specifying an architecture, the difference between being able to hold the evidence and being able to assemble it is worth testing explicitly.
 
-There’s a fairly substantial qualification to all of this. I chose the Claude Code baseline having seen the earlier runs. I then ran the other two clients in a fixed order. Repeat 3 and Repeat 4 are identifiers in the lab. Each cell in that first diagram represents at most one attempt. I haven’t measured how often I’d get the same answer tomorrow.
+## The fifty-five minutes
 
-Film Atlas is private. I’ve published the [code and results](https://github.com/MaverickHQ/macbench) so you can check the arithmetic and see how the lab works. You can’t reconstruct the application from those files. The [paper and method](https://github.com/MaverickHQ/macbench/blob/v1.4.1.post1/studies/suite/PAPER.md) set out the limits of this exploratory study. The next useful experiment would be to repeat it on a public repository, rotate the clients and have a second person grade the anonymised reviews.
+I went back through the ten review and repair sessions that ended without a submission or a passing change. In two of the Cascade sessions Claude Code reported empty summaries when it tried to condense the exchange. Codex ran out of room in a response on three occasions across GLM and Cascade. OpenCode tried twice to continue a Cascade repair and still had a truncated response. Two GLM sessions repeated work. There was one context limit and one review timeout.
 
-The slightly uncomfortable bit is that I could have stopped after the first successful repair, published the time and the 1,014 passing checks, and every number would have been correct.
+It makes quite a difference to the next piece of engineering whether the model has written an incorrect change, the client has failed to retain the conversation or a response has been cut off before the change could be applied. From the perspective of the person waiting for the fix the outcome is identical.
 
-I’d have made a different decision about what to use on Monday morning.
+Those ten sessions account for 55.2 minutes. That’s elapsed time on the tasks across all the combinations I chose to try. I haven’t measured how much of it a developer would spend waiting, how much other work they could do, or how long they would take to recover the task. Turning that number into a salary saving would require another experiment.
+
+![Two Glimmer configurations delivered both outputs. Codex returned the highest-rated review. Claude Code delivered the fastest accepted repair.](figures/04-summary.png)
+
+*Figure 4. Twenty-seven tasks were scheduled. Nine were installation checks. Two later tasks were blocked. The remaining sixteen starts account for the time above.*
+
+## What I would put into a pilot
+
+I’d take a small set of recently closed issues from the team’s own repository. For each one I’d keep the original requirement and the test that established it was fixed. I’d include a second set of assignments where the engineer has to establish whether the evidence is sufficient to close the issue at all.
+
+I’d run the same work through the existing development process and the proposed local configuration. I’d record the minutes an engineer spends reviewing, correcting and taking work back, as well as the time the agent runs. Where the answer claims a requirement has been satisfied, I’d ask the reviewer to identify the evidence that would allow them to remove it from the backlog.
+
+There are limits to how far I can take my own result. I selected the Claude Code baseline after seeing earlier attempts. Codex and OpenCode followed in a fixed order. Each task that started in the comparison ran once. One application, one defect and one judge leave a good deal of room for the result to change. Film Atlas is private. The public records let you check my calculations, though you’d need the original project to repeat the work exactly.
+
+I’d still give the agent the next ticket. I’d give it the playback defect. I can write down in advance what has to happen when I press Play and what has to happen when I press Resume.
+
+I’d also ask it to review the outstanding work. I’d keep the person who owns the release responsible for deciding whether the screenshots can come off the list.
+
+## Research and code
+
+The [full paper](https://github.com/MaverickHQ/macbench/blob/main/studies/suite/PAPER.md) includes the failure analysis, memory observations and separate context tests. The [MacBench lab](https://github.com/MaverickHQ/macbench) contains the [dataset](https://github.com/MaverickHQ/macbench/tree/main/studies/suite), the grading method and an offline example. Open the results dashboard from a downloaded copy to compare the configurations against your own time budget.
 
 © 2026 MaverickHQ. Original research and charts licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MacBench branding is reserved. Film Atlas remains private.

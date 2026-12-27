@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162841;background:#fff;font:19px/1.68 Georgia,serif}
+header{background:#11233e;color:white;border-top:6px solid #95ebce}
+.wrap{max-width:1220px;margin:auto;padding:0 4%}
+header .wrap{padding-block:32px 40px}
+header img{float:right;width:158px;max-width:35%}
+small,nav,aside,figcaption,table,h1,h2,h3,summary,footer{font-family:system-ui,sans-serif}
+small{letter-spacing:.12em;color:#a2f1d6;font-size:13px;font-weight:700}
+h1{max-width:960px;font-size:clamp(32px,4.4vw,55px);letter-spacing:-.04em;line-height:1.09;margin:34px 0 22px;clear:both}
+header p{max-width:810px;font-size:clamp(19px,2vw,24px);line-height:1.46;color:#e1eafa;margin:0 0 18px}
+header nav{font:15px/1.8 system-ui,sans-serif;color:#cfdaeb}
+header a,header a:visited{color:#a2f1d6}
+a{color:#084f9a;text-underline-offset:3px}
+main{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:6%;align-items:start}
+aside{position:sticky;top:20px;max-height:93vh;overflow:auto;margin-top:44px;font-size:14px;line-height:1.4}
+aside a{padding:8px 8px 8px 0;text-decoration:none;color:#374961;display:flex;gap:10px;border-bottom:1px solid #e4eaf1}
+aside a:hover{color:#00745d}aside span{color:#00745d;font-weight:700}
+article{min-width:0;margin-bottom:80px}
+h2,h3{line-height:1.2;letter-spacing:-.025em;break-after:avoid}
+h2{font-size:clamp(25px,3vw,34px);border-top:2px solid #cfdae8;padding-top:26px;margin:55px 0 18px;scroll-margin-top:18px}
+h2:first-child{border:0;margin-top:16px}h3{font-size:23px;margin:34px 0 14px}
+p{margin:0 0 1em}article p{max-width:74ch}
+article>p:first-of-type{border-left:4px solid #00816b;padding:14px 20px;background:#effaf6;font-size:1.08em}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:left;line-height:1.45}
+th,td{padding:11px 10px;border-bottom:1px solid #d6dfeb;vertical-align:top}
+thead{background:#132c49;color:white}tbody th{min-width:102px}
+tbody tr:nth-child(even){background:#f1f5f9}
+tbody tr:hover{background:#def7ee}
+.scroll{overflow:auto;margin:24px 0 30px}
+figure{margin:28px 0;break-inside:avoid}figure img{width:100%;display:block;border-radius:9px}
+figcaption,footer{font-size:15px;line-height:1.5;color:#485d74;margin:12px 0 22px}
+code{font-size:.84em;overflow-wrap:anywhere;background:#edf3f8}
+@media(max-width:900px){main{display:block}aside{position:static;margin-top:24px;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}aside strong{grid-column:1/-1}body{font-size:18px}header .wrap{padding-block:22px}.scroll{margin-inline:-1vw}header img{margin-bottom:20px}}
+@media print{body{font-size:11pt}main{display:block}aside,nav{display:none}header{background:white;color:#11233e}header p,small{color:#11233e}header img{width:110px}h1{font-size:28pt}h2{font-size:18pt;margin-top:22px}h3{font-size:15pt}tr{break-inside:avoid}table{font-size:9pt}th,td{padding:5px}thead{color:black;background:#edf3f8}.scroll{overflow:visible}figure img{max-height:54vh;object-fit:contain}figcaption{font-size:9pt}}
+</style></head>
+<body><header><div class="wrap">
+<img src="macbench.png" alt="MacBench"><small>ENGINEERING RESEARCH &nbsp; / &nbsp; LITE</small>
+<h1>$title</h1><p>$deck</p><nav>$byline<br>$links</nav>
+</div></header>
+<main class="wrap"><aside><strong>In this paper</strong>$contents</aside>
+<article>$article</article></main></body></html>

@@ -10,7 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from build_repair_study import ROOT, archive_rights, build, sha
 
 SUITE=ROOT/"studies/suite"
-FILES="compose.py figures.py reports/01-client.md reports/02-analysis.md reports/03-repair.md figures/01-outcomes.png figures/02-analysis.png figures/03-repair.png figures/04-summary.png DATASET.md tasks.json SUBSTACK.md CONFIG.md published.py extension.csv results.csv freeze_lite.py lite.py judge.py packet.py test_lite.py METHOD.md experiment.json status.html README.md PAPER.md COVERAGE.md history.csv schedule.csv suite.py test_suite.py runner.py test_runner.py baseline.py baseline.json".split()
+FILES="figures/README.md publication.html.in measures.py figures/05-delivery.png figures/06-recall.png dashboard.html.in compose.py figures.py reports/01-client.md reports/02-analysis.md reports/03-repair.md figures/01-outcomes.png figures/02-analysis.png figures/03-repair.png figures/04-summary.png DATASET.md tasks.json SUBSTACK.md CONFIG.md published.py extension.csv results.csv freeze_lite.py lite.py judge.py packet.py test_lite.py METHOD.md experiment.json status.html README.md PAPER.md COVERAGE.md history.csv schedule.csv suite.py test_suite.py runner.py test_runner.py baseline.py baseline.json".split()
 
 
 def package():
@@ -49,6 +49,7 @@ def package():
         def run(*args,cwd=root):
             return subprocess.check_output([sys.executable,"-EB",*args],cwd=cwd)
         run("test_lite.py")
+        run("-IB","measures.py")
         if run("-IB","published.py")!=data["results.csv"]:
             raise ValueError("Published comparison drift")
         run("-IB","packet.py","demo")

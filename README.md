@@ -6,17 +6,35 @@
 
 **Which local coding setup would you trust with a project review and a bug fix?**
 
-[Read the article](studies/suite/SUBSTACK.md) · [Technical paper](studies/suite/PAPER.md) · [Dataset](studies/suite/DATASET.md) · [Documentation](docs/README.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
+[Read the article](studies/suite/SUBSTACK.md) · [Technical paper](studies/suite/PAPER.md) · [Dataset](studies/suite/DATASET.md) · [Results dashboard](studies/suite/status.html) · [Documentation](docs/README.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
 
 </div>
 
 ## MacBench Lite research
 
-We tested GLM, Cascade and Glimmer with Claude Code, Codex and OpenCode on one 32 GB Apple M6. Glimmer repaired the same playback defect in all three clients. Claude Code delivered its fastest accepted patch. Codex delivered its highest-rated project analysis.
+**Which local agent would you give the next ticket?** We ran GLM, Cascade and Glimmer with Claude Code, Codex CLI and OpenCode on one 32 GB Apple M6. The models ran locally. Each client supplied the tools, managed the conversation and returned the work.
 
-![Nine configurations on three tasks. Only Glimmer returned accepted repairs. Two GLM tasks were blocked after qualification.](studies/suite/figures/01-outcomes.png)
+Two of nine configurations delivered both a project review and a verified repair. We would pilot **Glimmer with Codex** for that mix of work. **Glimmer with Claude Code** delivered the fastest accepted repair, but its review timed out. OpenCode with Glimmer completed both jobs with just 0.66 seconds left on the review.
 
-**27 scheduled · 25 started · 3 gradeable reviews · 3 accepted repairs.** One attempt per task on one project supports a practical recommendation for this setup. The measurements cannot establish a general model ranking. [Limitations and future work](studies/suite/PAPER.md#limitations-and-conclusion)
+![Eight pairs qualified. Three reviews were graded. Three repairs passed. Glimmer delivered all three accepted repairs.](studies/suite/figures/04-summary.png)
+
+| Engineering question | Finding | Inspect |
+|---|---|---|
+| How much time went to work that never arrived? | 55.2 of 92.9 recorded minutes across the review and repair sessions. | [Time breakdown](studies/suite/figures/05-delivery.png) |
+| Can a shorter exchange require more processing? | Glimmer with OpenCode received less input overall and 38% more uncached input than with Codex. | [Workload profiles](studies/suite/figures/02-analysis.png) |
+| Does a 32K recall pass mean a review will finish? | Glimmer passed every 32K recall request. The follow-up Claude Code review timed out. | [Recall experiment](studies/suite/figures/06-recall.png) |
+
+The comparison covers one application, one known defect and one attempt per started task. The review and repair ran independently. One GPT judge assessed three submitted reviews. A low grade still counts as a submission. [Read the full decision and limitations](studies/suite/PAPER.md) · [See all nine configurations](studies/suite/figures/01-outcomes.png) · [Check the repair times](studies/suite/figures/03-repair.png)
+
+### Explore the dashboard
+
+Open [status.html](studies/suite/status.html) from a local checkout. Set your own time limits to see which recorded results would have arrived in time. To build the full offline site, reading copies and reusable figure package, run the following from the repository root with Python 3.9+.
+
+```sh
+python3 -IB tools/research.py
+```
+
+Open `.local/research/index.html` for the dashboard or `.local/research/paper.html` for the paper. [Publishing and figure guide](docs/publication.md)
 
 ### Verify the published results
 
@@ -24,6 +42,7 @@ From a checkout with Python 3.9+, no model downloads or API credentials required
 
 ```sh
 python3 -IB studies/suite/published.py
+python3 -IB studies/suite/measures.py
 python3 -B studies/suite/test_lite.py
 ```
 

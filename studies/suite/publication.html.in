@@ -1,0 +1,61 @@
+<section class="scenario" aria-labelledby="budget-heading">
+<small>Decision tool &nbsp; / &nbsp; observed times</small>
+<h2 id="budget-heading">What would have arrived by your deadline?</h2>
+<p>Only Glimmer with Codex and Glimmer with OpenCode returned both a graded review and a passing patch. Try an eight-minute review limit. Which pair still qualifies?</p>
+<div class="limits" hidden>
+<label>Review limit <output id="reviewMinutes" for="reviewLimit">10 min</output>
+<input type="range" min="1" max="10" value="10" id="reviewLimit"></label>
+<label>Repair limit <output id="repairMinutes" for="repairLimit">20 min</output>
+<input type="range" min="1" max="20" value="20" id="repairLimit"></label>
+</div>
+<p class="answer" id="pairs" aria-live="polite">2 of 9 pairs delivered both within the original limits.</p>
+<p id="totals"></p>
+<p class="hint">These are separate sessions. This tool filters recorded times across all nine pairs. It cannot predict behaviour under a changed prompt or deadline. Any graded review counts, including 4/10.</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const review = get('reviewLimit'), repair = get('repairLimit');
+  const pairs = Array.from(document.querySelectorAll('.compare tbody tr'), row => {
+    function seconds(selector) {
+      const cell = row.querySelector(selector);
+      return cell ? parseFloat(cell.parentElement.querySelector('span').textContent) : Infinity;
+    }
+    return {name: row.cells[0].textContent+' with '+row.cells[1].textContent,
+            review: seconds('b.scored'), repair: seconds('[data-name="Repair"] b.accepted')};
+  });
+  function update() {
+    get('reviewMinutes').textContent = review.value+' min';
+    get('repairMinutes').textContent = repair.value+' min';
+    const delivered = p => p.review <= 60*review.value;
+    const passed = p => p.repair <= 60*repair.value;
+    const both = pairs.filter(p => delivered(p) && passed(p));
+    get('pairs').textContent = both.length+' of '+pairs.length+' delivered both' +
+       (both.length ? ' — '+both.map(p => p.name).join(' and ') : '.');
+    get('totals').textContent = 'Reviews within budget · '+pairs.filter(delivered).length+
+      ' of 8 starts   /   Accepted repairs within budget · '+pairs.filter(passed).length+' of 8 starts';
+  }
+  [review,repair].forEach(x => x.addEventListener('input',update));
+  update();
+  document.querySelector('.limits').hidden = false;
+})();
+</script>
+<section><h2>Where the time went</h2>
+<p>Across the eight reviews and eight repairs, ten sessions consumed 55.2 minutes without delivering the requested output. Six of those sessions ended with infrastructure failures. The study measured task time, not developer labour.</p>
+<figure><img src="figures/05-delivery.png" alt="59.4% of recorded review and repair time went to attempts without a submission or accepted patch."></figure>
+</section>
+<details open><summary>How much input did each review process?</summary>
+<p>Compare a single spoke across clients. Larger values indicate more activity. The runtime reported 38% more uncached input for Glimmer with OpenCode than with Codex. Tool activity and output length changed too.</p>
+<figure><img src="figures/02-analysis.png" alt="Glimmer with Codex had 19,963 uncached tokens. OpenCode had 27,564. GLM with Codex had 14,507."></figure>
+</details>
+<details><summary>How quickly did the fixes arrive?</summary>
+<p>The same defect was checked at 1,014 points across two film collections. A single defect cannot establish general repair reliability.</p>
+<figure><img src="figures/03-repair.png" alt="Glimmer with Claude Code finished 35.02 seconds ahead of OpenCode and 138.11 seconds ahead of Codex."></figure>
+</details>
+<details><summary>Did 32K recall guarantee a project review?</summary>
+<p>Glimmer completed all 18 direct requests. With Claude Code it still timed out on the separate 32K follow-up review. The 64K test never started.</p>
+<figure><img src="figures/06-recall.png" alt="At 32K median direct recall took 156 seconds cold and 39 seconds warm."></figure>
+</details>
+<section><h2>Check the evidence</h2>
+<p><a href="PAPER.md">Research paper</a> · <a href="results.csv" download>27 outcomes (CSV)</a> · <a href="extension.csv" download>Extension telemetry (CSV)</a> · <a href="baseline.json" download>Baseline and recall (JSON)</a> · <a href="METHOD.md">Grading method</a></p>
+<p class="hint">One unblinded GPT judge. One developer project. No direct comparison against a human, hosted model or default configuration.</p></section>

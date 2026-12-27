@@ -4,9 +4,9 @@ Start with [MacBench Lite](suite/README.md), the [technical paper](suite/PAPER.m
 
 | Read in order | Question | Evidence |
 |---|---|---|
-| [1. The missing review](suite/reports/01-client.md) | What can one client tell us about a model? | [Outcome matrix](suite/results.csv) |
-| [2. The fastest answer](suite/reports/02-analysis.md) | Did the answer withstand a fact check? | [Rubric](suite/METHOD.md) |
-| [3. Play and Resume](suite/reports/03-repair.md) | Did the agent hand back a working patch? | [Configuration](suite/CONFIG.md) |
+| [1. What I was buying with ten minutes](suite/reports/01-client.md) | What can one client tell us about a model? | [Outcome matrix](suite/results.csv) |
+| [2. The acceptance criterion that disappeared](suite/reports/02-analysis.md) | Did the answer withstand a fact check? | [Rubric](suite/METHOD.md) |
+| [3. Two histories of the same year](suite/reports/03-repair.md) | Did the agent hand back a working patch? | [Configuration](suite/CONFIG.md) |
 
 [Dataset and exclusions](suite/DATASET.md) · [Publishing workflow](../docs/publication.md)
 

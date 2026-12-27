@@ -2,17 +2,29 @@
 
 # MacBench Lite · publication lab
 
-[Paper](PAPER.md) · [Protocol and grading](METHOD.md) · [Configuration](experiment.json) · [Status snapshot](status.html) · [Claude baseline](baseline.json)
+[Paper](PAPER.md) · [Protocol and grading](METHOD.md) · [Configuration](experiment.json) · [Interactive results](status.html) · [Claude baseline](baseline.json)
 
 The study covers GLM, Cascade and Glimmer on three timed tasks with Claude Code, Codex and OpenCode. Repeat 3 phase A supplies the nine Claude observations. Repeat 4 identifies the six extension campaigns. The four workload profiles remain available to users.
 
 [Substack article](SUBSTACK.md) · [Dataset card](DATASET.md) · [Task prompts](tasks.json) · [Figures](figures/)
 
-## Findings
+## Findings for engineering teams
 
-[Configured Codex run](CONFIG.md) · [All 27 outcomes](results.csv) · [Extension metrics](extension.csv)
+Film Atlas is a browser application for exploring connections between films. A reviewer had to identify the evidence behind the current implementation and the outstanding acceptance checks. A separate agent received a known playback defect. The second session never saw the first session’s analysis.
 
-Glimmer completed the repair across all three clients. Codex with Glimmer earned 10/10 on analysis and OpenCode with Glimmer earned 9/10. Claude Code with Glimmer finished repair fastest. GLM with Codex submitted the quickest analysis and scored 4/10. Two tasks were blocked after GLM failed OpenCode qualification. All six extension campaigns have verified cleanup.
+![Glimmer scored 10 with Codex and 9 with OpenCode. Claude Code timed out on review and supplied the fastest accepted repair.](figures/04-summary.png)
+
+**Choosing a pilot.** Glimmer with Codex delivered the strongest review and a passing repair. Glimmer with OpenCode delivered both and took 103.09 seconds less on repair, but its review came within 0.66 seconds of the limit. A team that has already isolated the problem should also consider Glimmer with Claude Code for the fastest observed patch. All three fixes passed the same 1,014 checks of one playback rule.
+
+**Checking a recommendation.** GLM with Codex returned the quickest review. It discounted screenshots still required by the project. A review can be well structured, prompt and wrong in a way that changes the release decision. The [paper](PAPER.md) explains the five grading dimensions, the tool paths and the material errors.
+
+**Understanding the failures.** Six infrastructure stops, two repetitions, a context limit and a timeout left ten substantive sessions without a graded review or passing repair. Those sessions consumed 3,312.56 of 5,572.42 elapsed seconds. This includes time to stop the agent. We did not measure developer intervention or productivity. Two further tasks were blocked before starting.
+
+**Reading the limits.** One GPT session judged the three submissions with client identities visible. Each started task ran once. We selected the Claude Code baseline retrospectively. The [other profiles and historical runs](COVERAGE.md) answer different questions and are excluded from the primary comparison.
+
+Open [status.html](status.html) locally to filter configurations, change retrospective time limits and inspect the 27 records. Use the [figure guide](figures/README.md) for slide and article reuse.
+
+[Configuration](CONFIG.md) · [Raw results](results.csv) · [Extension metrics](extension.csv) · [Elapsed-time and recall calculations](measures.py)
 
 ## Start here
 

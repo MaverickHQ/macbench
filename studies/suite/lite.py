@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import html
+from string import Template
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -58,7 +59,10 @@ def summary_html(data):
     for slot,name,success in [("L1","Qualified","accepted"),("L2","Reviews graded","scored"),("L3","Repairs passed","accepted")]:
         tasks=[x for x in started if x[3]==slot]
         metrics.append((name,sum(x[4]==success for x in tasks),len(tasks)))
-    cards="".join(f"<p>{name}<br><strong>{n} / {total}</strong></p>" for name,n,total in metrics)
+    cards="".join(
+        f'<p>{name}<strong>{n} / {total}</strong>'
+        f'<meter aria-label="{name}" value="{n}" max="{max(total,1)}"></meter></p>'
+        for name,n,total in metrics)
     ranked=[x for x in started if x[4]=="scored"]
     fixed=[x for x in started if x[3]=="L3" and x[4]=="accepted"]
     details=[]
@@ -70,12 +74,38 @@ def summary_html(data):
     if fixed:
         fast=min(fixed,key=lambda x:float(x[5]))
         details.append(f"Fastest accepted repair · {fast[2].title()} / {fast[0].title()} · {float(fast[5]):.2f} s")
-    lines="".join("<li>"+html.escape(d.replace("Opencode","OpenCode").replace("Glm","GLM"))+"</li>" for d in details)
+    lines="".join("<li>"+html.escape(d.replace("Claude","Claude Code").replace("Opencode","OpenCode").replace("Glm","GLM"))+"</li>" for d in details)
     return (f'<section><h2>Results at a glance</h2><div class="cards">{cards}</div><ul>{lines}</ul>'
-            '<p>One project, one defect, one attempt per started task. Blocked tasks are excluded from task denominators.</p></section>')
+            '<p class="hint">One project, one defect, one attempt per started task. Blocked tasks are excluded from task denominators.</p></section>')
 
 
-def render(data,web=False):
+def comparison_html(data):
+    clients = {'claude':'Claude Code', 'opencode':'OpenCode', 'codex':'Codex'}
+    groups = {}
+    for row in data:
+        groups.setdefault((row[2],row[0]),{})[row[3]] = row
+    output = []
+    for (model, client), tasks in sorted(groups.items()):
+        classes = []
+        cells = []
+        for slot, name in [('L1','Tools'),('L2','Review'),('L3','Repair')]:
+            row = tasks.get(slot)
+            status, seconds, score = row[4:] if row else ('planned','','')
+            if status == 'scored':
+                classes.append('scored')
+            if slot == 'L3' and status == 'accepted':
+                classes.append('fixed')
+            style = status if status in TERMINAL else 'pending'
+            desc = {'accepted':'Pass', 'scored':f'{score}/10'}.get(status,status.replace('_',' ').capitalize())
+            time = '' if seconds in (None,'') else f'<span>{float(seconds):.2f} s</span>'
+            cells.append(f'<td data-name="{name}"><b class="{style}">{html.escape(desc)}</b>{time}</td>')
+        display = 'GLM' if model == 'glm' else model.title()
+        output.append(f'<tr class="{" ".join(classes)}"><th scope="row">{html.escape(display)}</th>'
+                      f'<td>{clients[client]}</td>{"".join(cells)}</tr>')
+    return ''.join(output)
+
+
+def render(data,web=False,*,publication=False):
     fields=("Harness","Repeat","Model","Task","Status","Seconds","L2 / 10")
     if not web:
         out=io.StringIO()
@@ -83,18 +113,20 @@ def render(data,web=False):
         return out.getvalue()
     count=sum(x[4] in TERMINAL for x in data)
     table="".join("<tr>"+"".join(f"<td>{html.escape(str(v))}</td>" for v in row)+"</tr>" for row in data)
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MacBench Lite · Campaign status</title>
-<style>body{{font:16px system-ui;color:#132d46;background:#f3f7fa;max-width:860px;margin:4% auto;padding:1rem}}
-img{{max-width:45%;float:right}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem}}.cards p{{background:#12314a;color:white;padding:1rem;margin:0;border-radius:8px}}strong{{color:#88ebd7;font-size:1.7rem}}li{{line-height:1.75}}progress,table{{width:100%;accent-color:#087b72}}table{{border-collapse:collapse;background:white}}
-td,th{{padding:.6rem;text-align:left}}th{{background:#132d46;color:white}}tr:nth-child(3n+1){{border-top:2px solid #b1d7d3}}div{{overflow:auto}}</style>
-<img src="macbench.png" width="185" alt="MacBench"><h1>MacBench Lite</h1>
-<p>{count} of 27 slots resolved · 32K · Timed snapshot</p><progress value="{count}" max="27"></progress>
-<p>L1 qualification · L2 analysis · L3 repair. Resolved includes failures and blocks. Blank scores are ungraded.</p>
-<div><table><thead><tr>{''.join('<th>'+v+'</th>' for v in fields)}</tr></thead><tbody>{table}</tbody></table></div>{summary_html(data)}
-<footer>© 2026 MaverickHQ · Research and results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Logo reserved</footer></html>
-"""
+    filters = ''.join(
+        f'<input type="radio" name="filter" id="{key}"{checked}><label for="{key}">{name}</label>'
+        for key,name,checked in [('all','All pairs',' checked'),('review','Graded review',''),
+                                 ('repair','Accepted repair',''),('both','Both','')])
+    gallery = ''
+    if publication:
+        gallery = (HERE/'publication.html.in').read_text()
+    progress = f'<p>{count} of {len(data)} slots resolved, including failures and blocks</p>'
+    if count < len(data):
+        progress += f'<progress aria-label="Resolved slots" value="{count}" max="{len(data)}"></progress>'
+    return Template((HERE/'dashboard.html.in').read_text()).substitute(
+        progress=progress, summary=summary_html(data), filters=filters, gallery=gallery,
+        comparison=comparison_html(data), fields=''.join(f'<th>{v}</th>' for v in fields),
+        table=table, total=len(data))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacBench Lite · Results</title>
+<style>
+*{box-sizing:border-box}
+body{--navy:#11233e;--teal:#00745d;--blue:#344be0;--muted:#495e78;--line:#d6dfeb;
+margin:auto;background:#f1f4fa;color:var(--navy);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white;border-top:6px solid #a2f1d6}
+main,header>div,footer{max-width:1060px;margin:auto;padding:24px}
+header img{float:right;width:148px;max-width:32%}
+small,th{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+small{color:#a2f1d6}
+h1,h2,h3,p{margin:0 0 .55rem}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.12;letter-spacing:-.04em;margin-top:.7rem}
+h2{font-size:1.5rem;letter-spacing:-.03em}
+header p{color:#dbe5fa}
+section,details{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.cards p{background:#f1f4fa;padding:16px;border-radius:10px;font-weight:600}
+strong{font-size:clamp(1.45rem,3vw,2.1rem);display:block;margin:.12em 0}
+meter,progress{width:100%;height:12px;accent-color:var(--teal)}
+meter::-webkit-meter-bar{background:var(--line);border:0}
+meter::-webkit-meter-optimum-value{background:var(--teal)}
+ul{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}
+li{flex:1 1 320px;border-left:4px solid var(--blue);padding-left:12px;font-weight:600}
+li+li{border-color:var(--teal)}
+.hint,footer{color:var(--muted);font-size:.93rem}
+a{color:var(--blue);text-underline-offset:3px}
+label{display:inline-block;padding:7px 15px;margin:5px 4px 10px 0;border-radius:22px;background:#edf1f8;cursor:pointer;font-weight:600}
+input[type=radio]{position:absolute;opacity:0;width:1px}
+input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+input:checked+label{background:var(--navy);color:white}
+#review:checked~table tbody tr:not(.scored),#repair:checked~table tbody tr:not(.fixed),#both:checked~table tbody tr:not(.scored.fixed){display:none}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line)}
+thead,td span{color:var(--muted)}
+tbody th{font-size:1rem;text-transform:none;letter-spacing:0}
+td span{display:block;font-size:.85rem;margin-top:3px}
+b{display:inline-block;background:#ffefe5;color:#953812;padding:4px 9px;border-radius:6px}
+.accepted{background:#dcf6ee;color:#006651}
+b.scored{background:#e9ecff;color:#243bc7}
+.blocked,.pending{background:#edf1f8;color:var(--muted)}
+.scroll{overflow:auto}
+summary{font-weight:700;cursor:pointer}
+figure{margin:18px 0 0}
+figure img{width:100%;display:block}
+@media(max-width:740px){
+ main,header>div,footer{padding:13px}section,details{padding:14px}
+ .cards{grid-template-columns:1fr 1fr;gap:6px}.cards p{padding:10px;font-size:.85rem}
+ label{padding:6px 9px;font-size:.85rem}
+ .compare table,.compare tbody{display:block}
+ .compare thead{position:absolute;clip-path:inset(100%)}
+ .compare tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:12px 0}
+ .compare th,.compare td{border:0;padding:3px 0;font-size:.83rem}
+ .compare th{grid-column:span 2;font-size:1rem}
+ .compare td:first-of-type{text-align:right}
+ .compare td[data-name]:before{display:block;content:attr(data-name);font-size:.76rem;margin-bottom:6px;color:var(--muted)}
+ b{padding:3px 4px;overflow-wrap:anywhere}
+}
+@media print{section,details{border:0}label{display:none}tr,figure{break-inside:avoid}}
+
+.scenario{border-top:5px solid var(--blue)}
+.scenario small{color:var(--blue)}
+.limits:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:1rem}
+.limits label{display:block;border-radius:12px;padding:16px;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--blue);margin:16px 0 0}
+output{float:right;color:var(--blue)}
+.answer{color:var(--teal);font-weight:700;font-size:1.18rem}
+details[open] summary{margin-bottom:16px}
+@media print{.limits:not([hidden]){display:none}}
+</style>
+<header><div><img src="macbench.png" alt="MacBench"><small>MacBench Lite &nbsp; / &nbsp; Film Atlas</small>
+<h1>Which agents delivered both jobs?</h1>
+<p>3 local models · 3 coding clients · 32 GB Apple M6 · 32K context</p>
+$progress
+</div></header>
+<main>
+$summary
+<section class="compare">
+<h2>Compare configurations</h2>
+<p class="hint">Filter the rows below. Study totals stay fixed. Times include shutdown overhead.</p>
+$filters
+<table><thead><tr><th>Model</th><th>Client</th><th>Tools · 3 min</th><th>Review · 10 min</th><th>Repair · 20 min</th></tr></thead>
+<tbody>$comparison</tbody></table>
+<p class="hint">The model generates the answer. The client manages tools and context. A review score requires a submitted answer. A blocked task never started. Infrastructure records an interrupted exchange.</p>
+</section>
+$gallery
+<details><summary>Individual task records · $total slots</summary>
+<div class="scroll"><table><thead><tr>$fields</tr></thead><tbody>$table</tbody></table></div></details>
+</main>
+<footer>© 2026 MaverickHQ · Research and results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Logo reserved</footer>
+</html>
