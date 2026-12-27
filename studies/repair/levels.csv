@@ -1,0 +1,11 @@
+repeat,model,context,limit_s,status,attempts,cleanup
+1,glm,16384,90,failed,2,verified
+1,cascade,16384,90,failed,2,verified
+1,glimmer,16384,90,passed,6,verified
+1,glimmer,24576,90,failed,1,recovered
+3,glm,16384,180,failed,2,verified
+3,cascade,16384,180,failed,2,verified
+3,glimmer,16384,180,passed,6,verified
+3,glimmer,24576,180,passed,6,verified
+3,glimmer,32768,180,passed,6,verified
+3,glimmer,65536,180,time_budget,0,unstarted

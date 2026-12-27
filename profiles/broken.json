@@ -1,0 +1,8 @@
+{
+  "schema": 1, "timeout": 30,
+  "model": {"id":"sample-broken","revision":"1","capabilities":["structured"]},
+  "engine": {"id":"replay","revision":"1","capabilities":["structured"]},
+  "harness": {"id":"fixture","revision":"1","capabilities":["structured"]},
+  "task": {"id":"order","revision":"1","capabilities":["structured"]},
+  "grader": {"id":"order-check","revision":"1","capabilities":["structured"]}
+}

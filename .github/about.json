@@ -1,0 +1,23 @@
+{
+  "repository": "MaverickHQ/macbench",
+  "description": "An exploratory benchmark for evaluating local AI coding agents on Apple Silicon. Compare models, coding harnesses, context capacity and real-world task completion.",
+  "topics": [
+    "local-llm",
+    "llm-benchmark",
+    "coding-agents",
+    "agent-evaluation",
+    "apple-silicon",
+    "macos",
+    "mlx",
+    "omlx",
+    "claude-code",
+    "codex",
+    "opencode",
+    "nemotron",
+    "glimmer",
+    "benchmarking",
+    "reproducibility",
+    "offline-replay",
+    "python"
+  ]
+}

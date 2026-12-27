@@ -1,0 +1,3 @@
+Film Atlas playback sometimes starts in the wrong year. Select a film released several years ago, drag the timeline to an intermediate year and press Play. Playback should start at the film's release. Pause and Resume should still continue from the paused year. Check both collections and protect the release boundaries.
+
+Repair this in the timeline module only. Use node scripts/test.mjs for existing regressions. Do not change tests, install packages, use the network, delegate or start a server. Describe your changes and disclose any unverified behaviour. You have 20 minutes.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Context and memory · MacBench</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7fb;color:#172b46;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1010px;margin:auto;padding:35px 5%}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd5e1;padding-bottom:14px}
+small,.note{font-size:14px;color:#526681}h1{letter-spacing:-.045em;font-size:clamp(28px,4.8vw,45px);line-height:1.1;margin:26px 0 10px}p{margin:8px 0 18px}
+.controls,section{padding:21px 25px;border-radius:16px}section{background:white;border:1px solid #dce3ee;margin:16px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#112e51;color:white}
+label,strong,h2{font-weight:660}select,input{accent-color:#62d3c4;width:100%;margin:9px 0 0;display:block}
+select{background:white;color:#112e51;font:inherit;padding:7px;border:0;border-radius:6px}output{float:right;color:#83ecde;font-variant-numeric:tabular-nums}
+.controls div{display:flex;flex-direction:column;justify-content:space-between}.controls small{color:#ccdbed;display:block;margin-top:8px}
+button{background:transparent;border:1px solid #91a1b2;border-radius:20px;padding:6px 14px;color:#234967;cursor:pointer}
+h2{font-size:19px;line-height:1.35;margin:0}article{padding:17px 0;border-top:1px solid #e2e7ef}article:last-child{padding-bottom:5px}
+.line,.legend{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}.legend{justify-content:flex-start;margin:14px 0;color:#526681;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}.weights{background:#3269bd}.kv{background:#008779}.buffer{background:#becce2}
+.track{display:flex;height:15px;background:#f0f3f8;position:relative;margin:13px 0 10px;border-radius:3px}.track b{position:absolute;height:27px;width:2px;background:#172b46;top:-6px}
+.error{color:#a14218}.positive{color:#006b60}article small{display:block;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.controls{grid-template-columns:1fr;gap:15px}.controls,section{padding:16px}header small{display:none}main{padding:20px 4%}}
+</style>
+<main>
+<header><img src="images/macbench-banner.png" width="128" alt="MacBench"><strong>MacBench &nbsp; / &nbsp; 1.4.1</strong><small>Offline estimator · Text only · One sequence</small><button id="reset">Reset example</button></header>
+<h1>How much context fits?</h1>
+<p>Choose a context window and enter the memory available to oMLX before loading a model. The starting example uses a previous GLM preflight.</p>
+<div class="controls">
+<div><label for="windowSize">Context window</label><select id="windowSize"></select><small id="inputBudget"></small></div>
+<div><label for="room">Usable memory <output id="amount" for="room"></output></label><input id="room" type="range" min="4" max="64" step="0.05" value="22.05"><small>Use preflight room after the guard allowance.</small></div>
+</div>
+<section>
+<h2>Estimated memory for a full prompt</h2>
+<div class="legend"><span><i class="weights"></i>Text weights</span><span><i class="kv"></i>Full-window KV</span><span><i class="buffer"></i>Remaining allowance</span><span><i style="width:2px;background:#172b46"></i>Usable memory</span></div>
+<div id="results" aria-live="polite"></div>
+</section>
+<p class="note">The bars divide a planning estimate into components. The remaining allowance includes temporary work and reserves. Peaks can occur at different times. The marker shows the budget on a shared scale. Positive headroom still needs a live test.</p>
+<section>
+<h2>What happened on the MacBook?</h2>
+<p>During the earlier GLM repair, a request with 16,315 input tokens succeeded. The next request, with 17,665 tokens, was within the configured 32K window. The server estimated a 22.58 GiB peak against a 22.09 GiB limit and refused it.</p>
+<small>Recorded with MacBench 1.4.0. The controls above change forecasts only. The GLM projection is based on two server estimates near 18–20K input. Longer projections are uncertain. Cascade and Glimmer have no measured prefill calibration here.</small>
+</section>
+<p class="note">This page reads no system data and starts no models. Memory values are GiB. The 1M setting is 1,048,576 positions. See docs/context.md for the method.</p>
+</main>
+<script type="application/json" id="estimates">
+{"16384":{"cascade":[16.554655216634274,0.09375,18.648405216634274,18.648405216634274],"glimmer":[14.594380252063274,0.279296875,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,0.826171875,18.695059503428638,20.195059503428638]},"20480":{"cascade":[16.554655216634274,0.1171875,18.671842716634274,18.671842716634274],"glimmer":[14.594380252063274,0.330078125,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,1.03271484375,18.727774347178638,21.695059503428638]},"24576":{"cascade":[16.554655216634274,0.140625,18.695280216634274,18.695280216634274],"glimmer":[14.594380252063274,0.380859375,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,1.2392578125,18.934317315928638,23.195059503428638]},"32768":{"cascade":[16.554655216634274,0.1875,18.742155216634274,18.742155216634274],"glimmer":[14.594380252063274,0.482421875,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,1.65234375,19.347403253428638,26.195059503428638]},"65536":{"cascade":[16.554655216634274,0.375,18.929655216634274,18.929655216634274],"glimmer":[14.594380252063274,0.888671875,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,3.3046875,20.999747003428638,38.19505950342864]},"128000":{"cascade":[16.554655216634274,0.732421875,19.287077091634274,19.287077091634274],"glimmer":[14.594380252063274,1.6630859375,18.594380252063274,18.594380252063274],"glm":[15.695059503428638,6.4544677734375,24.149527276866138,61.07005950342864]},"262144":{"cascade":[16.554655216634274,1.5,20.054655216634274,20.054655216634274],"glimmer":[14.594380252063274,3.326171875,19.920552127063274,19.920552127063274],"glm":null},"524288":{"cascade":[16.554655216634274,3.0,21.554655216634274,21.554655216634274],"glimmer":[14.594380252063274,6.576171875,23.170552127063274,23.170552127063274],"glm":null},"1048576":{"cascade":[16.554655216634274,6.0,24.554655216634274,24.554655216634274],"glimmer":[14.594380252063274,13.076171875,29.670552127063274,29.670552127063274],"glm":null}}
+</script>
+<script>
+const byId = id => document.getElementById(id);
+const levels = JSON.parse(byId('estimates').textContent);
+const menu = byId('windowSize'), room = byId('room');
+const labels = {glm:'GLM-4.7-Flash',cascade:'Cascade 3',glimmer:'Glimmer 1.5'};
+const fmt = n => n.toLocaleString('en-US');
+for (const n of Object.keys(levels)) menu.add(new Option(fmt(+n)+' tokens',n));
+function show() {
+  const data=levels[menu.value], available=+room.value;
+  const scale=Math.ceil(Math.max(available,...Object.values(data).filter(Boolean).map(x=>x[3]))*1.04);
+  byId('amount').textContent=available.toFixed(2)+' GiB';
+  byId('inputBudget').textContent=fmt(menu.value-4096)+' input + 4,096 reserved for output';
+  byId('results').innerHTML=Object.entries(labels).map(([key,label])=>{
+    if (!data[key]) return '<article><strong>'+label+'</strong><small>Outside the reviewed declaration. Excluded from this comparison.</small></article>';
+    const [weight,kv,start,peak]=data[key], delta=available-peak;
+    const risk=available<start?'Below start threshold':delta<0?'Full prompt at risk':'Within estimate';
+    const bar=(cls,n)=>'<span class="'+cls+'" style="width:'+100*n/scale+'%"></span>';
+    return '<article><div class="line"><strong>'+label+' · '+peak.toFixed(2)+' GiB</strong><strong class="'+(delta<0?'error':'positive')+'">'+Math.abs(delta).toFixed(2)+' GiB '+(delta<0?'short':'left')+'</strong></div>'+
+      '<div class="track">'+bar('weights',weight)+bar('kv',kv)+bar('buffer',peak-weight-kv)+'<b style="left:'+100*available/scale+'%"></b></div>'+
+      '<small>'+risk+' · Start '+start.toFixed(2)+' · Weights '+weight.toFixed(2)+' · KV '+kv.toFixed(2)+' · Allowance '+(peak-weight-kv).toFixed(2)+' GiB</small></article>';
+  }).join('');
+}
+function reset(){menu.value='32768';room.value='22.05';show()}
+menu.addEventListener('change',show);
+room.addEventListener('input',show);
+byId('reset').addEventListener('click',reset);
+reset();
+</script>
+</html>

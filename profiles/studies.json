@@ -1,0 +1,14 @@
+{
+  "schema": "macbench-study-1.4.1",
+  "reference_minutes": {
+    "qualification": 3, "analysis": 10, "Test C": 20, "duration": 15,
+    "Astropy": 15, "P08E": 30, "P08F": 30, "P08G": 30
+  },
+  "profiles": {
+    "lite": [["L1", "qualification", "claude"], ["L2", "analysis", "claude"], ["L3", "Test C", "claude"]],
+    "quick": [1, 2, 3, 22, 23, 24],
+    "native": [19, 20, 21, 22, 23, 24],
+    "standard": [1, 2, 3, 10, 11, 12, 19, 20, 21, 22, 23, 24],
+    "full": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  }
+}

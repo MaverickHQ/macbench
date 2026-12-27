@@ -1,0 +1,136 @@
+order,repeat,profile,model,revision,claude_profile,mode,context,output,docker,slot,group,client,reference_s,limit_s,grader
+1,4,lite,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,False,L1,qualification,claude,180,180,native
+1,4,lite,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,False,L2,analysis,claude,600,600,human
+1,4,lite,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,False,L3,Test C,claude,1200,1200,native
+2,4,lite,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,False,L1,qualification,claude,180,180,native
+2,4,lite,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,False,L2,analysis,claude,600,600,human
+2,4,lite,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,False,L3,Test C,claude,1200,1200,native
+3,4,lite,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,False,L1,qualification,claude,180,180,native
+3,4,lite,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,False,L2,analysis,claude,600,600,human
+3,4,lite,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,False,L3,Test C,claude,1200,1200,native
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+4,4,quick,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+5,4,quick,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+6,4,quick,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+7,4,standard,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+8,4,standard,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+9,4,standard,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,4,duration,opencode,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,5,duration,claude,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,6,duration,codex,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,7,duration,claude,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,8,duration,codex,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,9,duration,opencode,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,13,P08E,claude,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,14,P08E,codex,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,15,P08E,opencode,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,16,P08F,claude,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,17,P08F,codex,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,18,P08F,opencode,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+10,4,full,glm,1454cffb1a21737e162f508e5bc70be9def89276,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,4,duration,opencode,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,5,duration,claude,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,6,duration,codex,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,7,duration,claude,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,8,duration,codex,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,9,duration,opencode,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,13,P08E,claude,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,14,P08E,codex,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,15,P08E,opencode,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,16,P08F,claude,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,17,P08F,codex,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,18,P08F,opencode,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+11,4,full,cascade,4c140920741482913ea9cc9071387fba1395e226,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,1,duration,codex,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,2,duration,opencode,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,3,duration,claude,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,4,duration,opencode,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,5,duration,claude,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,6,duration,codex,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,7,duration,claude,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,8,duration,codex,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,9,duration,opencode,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,10,Astropy,claude,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,11,Astropy,codex,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,12,Astropy,opencode,900,900,docker
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,13,P08E,claude,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,14,P08E,codex,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,15,P08E,opencode,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,16,P08F,claude,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,17,P08F,codex,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,18,P08F,opencode,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,19,P08G,claude,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,20,P08G,codex,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,21,P08G,opencode,1800,1800,browser+human
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,22,Test C,claude,1200,1200,native
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,23,Test C,codex,1200,1200,native
+12,4,full,glimmer,1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607,matched-no-header,timed,32768,4096,True,24,Test C,opencode,1200,1200,native

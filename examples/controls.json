@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "factor": "model",
+  "dependent_settings": [],
+  "exclusions": [],
+  "slots": [
+    {"key": "good", "profile": "sample-good", "task": "order", "repetitions": 1},
+    {"key": "broken", "profile": "sample-broken", "task": "order", "repetitions": 1}
+  ]
+}

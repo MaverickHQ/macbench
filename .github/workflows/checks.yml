@@ -1,0 +1,52 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: macos-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the portable test suite
+        run: python -B -m unittest discover -s tests -v
+      - name: Verify Lite paper and source bundle
+        run: python -IB tools/build_suite.py
+      - name: Build the article preview
+        run: python -IB tools/substack.py
+      - name: Build both wheels and replay the study
+        run: python -B tools/build_release.py
+      - name: Smoke-test the installed reader away from the source tree
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/reader"
+          "$RUNNER_TEMP/reader/bin/python" -m pip install --no-index --no-deps dist/macbench-*-py3-none-any.whl
+          cd "$RUNNER_TEMP"
+          reader/bin/macbench --version
+          reader/bin/macbench doctor --target reader --json
+          reader/bin/macbench claude glimmer . --offline
+          reader/bin/macbench codex cascade . --offline
+          reader/bin/macbench opencode glimmer . --offline
+          reader/bin/macbench study plan --model glm --mode untimed --json
+          reader/bin/macbench study context --tokens 32768 1048576
+          reader/bin/macbench study paper --json

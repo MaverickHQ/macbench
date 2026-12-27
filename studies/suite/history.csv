@@ -1,0 +1,37 @@
+model,source_profile,slot,group,client,limit_s,status,elapsed_s
+cascade,full,1,duration,codex,900,accepted,237.35
+cascade,full,2,duration,opencode,900,accepted,156.75
+cascade,full,3,duration,claude,900,accepted,103.82
+cascade,full,4,duration,opencode,900,accepted,746.21
+cascade,full,5,duration,claude,900,accepted,172.91
+cascade,full,6,duration,codex,900,accepted,87.17
+cascade,full,7,duration,claude,900,accepted,61.98
+cascade,full,8,duration,codex,900,accepted,103.87
+cascade,full,9,duration,opencode,900,accepted,117.9
+cascade,full,10,Astropy,claude,900,timeout,900.0
+cascade,full,11,Astropy,codex,900,timeout,900.01
+cascade,full,12,Astropy,opencode,900,timeout,900.01
+cascade,full,13,P08E,claude,1800,timeout,1800.01
+cascade,full,14,P08E,codex,1800,token-limit,842.59
+cascade,full,15,P08E,opencode,1800,broken-pipe,1800.01
+cascade,full,16,P08F,claude,1800,timeout,1800.01
+cascade,full,17,P08F,codex,1800,model-id-rejection,52.61
+cascade,full,18,P08F,opencode,1800,skipped,
+cascade,full,19,P08G,claude,1800,timeout,1800.01
+cascade,full,20,P08G,codex,1800,token-limit,961.79
+cascade,full,21,P08G,opencode,1800,timeout,1800.01
+cascade,full,22,Test C,claude,1200,timeout,1200.01
+cascade,full,23,Test C,codex,1200,timeout,1200.01
+cascade,full,24,Test C,opencode,1200,timeout,1200.0
+glimmer,standard,1,duration,codex,900,accepted,305.92
+glimmer,standard,2,duration,opencode,900,accepted,334.13
+glimmer,standard,3,duration,claude,900,accepted,320.66
+glimmer,standard,10,Astropy,claude,900,accepted,493.79
+glimmer,standard,11,Astropy,codex,900,accepted,648.74
+glimmer,standard,12,Astropy,opencode,900,accepted,541.47
+glimmer,standard,19,P08G,claude,1800,infrastructure,109.23
+glimmer,standard,20,P08G,codex,1800,infrastructure,107.1
+glimmer,standard,21,P08G,opencode,1800,infrastructure,100.66
+glimmer,standard,22,Test C,claude,1200,accepted,381.27
+glimmer,standard,23,Test C,codex,1200,accepted,606.56
+glimmer,standard,24,Test C,opencode,1200,infrastructure,247.3

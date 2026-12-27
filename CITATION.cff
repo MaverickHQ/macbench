@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use MacBench or its Lite and Cascade studies in your research, please cite this version."
+title: "Local LLM MacBench"
+type: software
+authors:
+  - name: "MaverickHQ"
+license: MIT
+version: "1.4.1.post1"
+repository-code: "https://github.com/MaverickHQ/macbench"
+abstract: >-
+  MacBench launches local coding clients through oMLX and evaluates recorded
+  benchmark results. It includes offline grading controls and a reproducible
+  analysis of GLM, Cascade and Glimmer with Claude Code, Codex and OpenCode on Apple Silicon.
+keywords:
+  - local language models
+  - coding agents
+  - benchmarking
+  - Apple Silicon
+  - reproducibility

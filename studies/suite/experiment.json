@@ -1,0 +1,364 @@
+{
+  "title": "MacBench: Evaluating Local AI Coding Agents on Consumer Apple Silicon",
+  "profile": "lite",
+  "mode": "timed",
+  "context": 32768,
+  "output": 4096,
+  "baseline": "repeat 3 phase A",
+  "extension_repeat": 4,
+  "clients": {
+    "claude": "2.1.358",
+    "codex": "0.180.0",
+    "opencode": "2.6.6"
+  },
+  "claude_profile": "matched-no-header",
+  "omlx": "0.8.8",
+  "lab_sha256": "e3da442b4787300eb5da88afc3fe082bf7b6641c8de71b20a26ed75428e74443",
+  "host": {
+    "memory_gb": 32,
+    "chip": null,
+    "os_build": null
+  },
+  "baseline_sha256": "b791cf0934207cc6f31b55575b8353aa9d5ae1ccaf3e97a540d5844bef223948",
+  "models": {
+    "glm": {
+      "revision": "1454cffb1a21737e162f508e5bc70be9def89276",
+      "digest": "ada5c29f5c0a13ccb67f182240468d91efe4c6deb342f550de1fb2375273bad1",
+      "id": "GLM-4.7-Flash-4bit"
+    },
+    "cascade": {
+      "revision": "4c140920741482913ea9cc9071387fba1395e226",
+      "digest": "140d7cd968b1c2f4379ae930dba0ccbf50d4b0b9c175805b29045145052fabbe",
+      "id": "Nemotron-Labs-Cascade-3-30B-A3B-MLX-4bit"
+    },
+    "glimmer": {
+      "revision": "1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607",
+      "digest": "f6917a73c093f3e6347d81e9c7838c306858381898c53eb61580c1980f9863e8",
+      "id": "Muse-Glimmer-1.5-30B-MLX-4bit"
+    }
+  },
+  "plans": [
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "glm",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "codex",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "codex",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "codex",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "ada5c29f5c0a13ccb67f182240468d91efe4c6deb342f550de1fb2375273bad1",
+      "harness": "codex",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    },
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "cascade",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "codex",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "codex",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "codex",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "140d7cd968b1c2f4379ae930dba0ccbf50d4b0b9c175805b29045145052fabbe",
+      "harness": "codex",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    },
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "glimmer",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "codex",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "codex",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "codex",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "f6917a73c093f3e6347d81e9c7838c306858381898c53eb61580c1980f9863e8",
+      "harness": "codex",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    },
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "glm",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "opencode",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "opencode",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "opencode",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "ada5c29f5c0a13ccb67f182240468d91efe4c6deb342f550de1fb2375273bad1",
+      "harness": "opencode",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    },
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "cascade",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "opencode",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "opencode",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "opencode",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "140d7cd968b1c2f4379ae930dba0ccbf50d4b0b9c175805b29045145052fabbe",
+      "harness": "opencode",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    },
+    {
+      "schema": "macbench-study-1.4.1",
+      "model": "glimmer",
+      "profile": "lite",
+      "mode": "timed",
+      "repeat": 4,
+      "context": 32768,
+      "output": 4096,
+      "tasks": [
+        {
+          "slot": "L1",
+          "group": "qualification",
+          "client": "opencode",
+          "reference_s": 180,
+          "limit_s": 180,
+          "grader": "native"
+        },
+        {
+          "slot": "L2",
+          "group": "analysis",
+          "client": "opencode",
+          "reference_s": 600,
+          "limit_s": 600,
+          "grader": "human"
+        },
+        {
+          "slot": "L3",
+          "group": "Test C",
+          "client": "opencode",
+          "reference_s": 1200,
+          "limit_s": 1200,
+          "grader": "native"
+        }
+      ],
+      "reference_s": 1980,
+      "budget_s": 1980,
+      "docker": false,
+      "safety_window_s": 43200,
+      "cleanup_reserve_s": 180,
+      "checkpoint": "f6917a73c093f3e6347d81e9c7838c306858381898c53eb61580c1980f9863e8",
+      "harness": "opencode",
+      "claude_profile": "matched-no-header",
+      "experiment": "suite-v3"
+    }
+  ],
+  "host_observed_2026_12_27": {
+    "chip": "Apple M6",
+    "memory_gb": 32,
+    "macOS": "27.3",
+    "build": "26C62",
+    "source": "system_profiler and sw_vers after baseline"
+  },
+  "review": {
+    "slot": "L2",
+    "judge": "GPT-6 Codex session",
+    "rubric": "lite-v1",
+    "record": "manual review field with assessment card"
+  },
+  "extension_sha256": "950bf13c439cdfca86e639d3a9cd4f74347e6568df273c86e0ed5a98017c36c8",
+  "extension_settings": {
+    "source": "Pinned operator and relay code, checked against task configurations and request metrics. Effective effort unknown.",
+    "sampling_requested": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "glimmer": {
+      "skip_vision_encoder": true
+    },
+    "codex": {
+      "endpoint": "/v1/responses",
+      "model_context_window": 32768,
+      "max_output_tokens": 4096,
+      "reasoning": {
+        "effort": "medium"
+      },
+      "store": false,
+      "ephemeral": true,
+      "single_agent": true,
+      "web_search": "disabled",
+      "apps": false
+    },
+    "glimmer_codex_observed": {
+      "L1": {
+        "requests": 4,
+        "peak_input": 7566,
+        "max_output_per_response": 166,
+        "total_output": 506
+      },
+      "L2": {
+        "requests": 9,
+        "peak_input": 21995,
+        "max_output_per_response": 1464,
+        "total_output": 2810
+      },
+      "L3": {
+        "requests": 12,
+        "peak_input": 15892,
+        "max_output_per_response": 1079,
+        "total_output": 3538
+      }
+    }
+  }
+}

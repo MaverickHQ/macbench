@@ -1,0 +1,69 @@
+{
+  "duration": {
+    "Claude Code": {
+      "maximum": 172.91,
+      "median": 103.82,
+      "minimum": 61.98
+    },
+    "Codex": {
+      "maximum": 237.35,
+      "median": 103.87,
+      "minimum": 87.17
+    },
+    "OpenCode": {
+      "maximum": 746.21,
+      "median": 156.75,
+      "minimum": 117.9
+    }
+  },
+  "groups": {
+    "Astropy": {
+      "accepted": 0,
+      "excluded": 0,
+      "planned": 3,
+      "skipped": 0,
+      "started": 3
+    },
+    "P08E": {
+      "accepted": 0,
+      "excluded": 0,
+      "planned": 3,
+      "skipped": 0,
+      "started": 3
+    },
+    "P08F": {
+      "accepted": 0,
+      "excluded": 2,
+      "planned": 3,
+      "skipped": 1,
+      "started": 2
+    },
+    "P08G": {
+      "accepted": 0,
+      "excluded": 1,
+      "planned": 3,
+      "skipped": 0,
+      "started": 3
+    },
+    "Test C": {
+      "accepted": 0,
+      "excluded": 0,
+      "planned": 3,
+      "skipped": 0,
+      "started": 3
+    },
+    "duration": {
+      "accepted": 9,
+      "excluded": 0,
+      "planned": 9,
+      "skipped": 0,
+      "started": 9
+    }
+  },
+  "pilot": {
+    "attempted": 0,
+    "graded": 0,
+    "planned": 1,
+    "skipped": 1
+  }
+}

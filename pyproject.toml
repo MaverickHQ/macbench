@@ -1,0 +1,34 @@
+[build-system]
+requires = []
+build-backend = "package"
+backend-path = ["tools"]
+
+[project]
+name = "macbench"
+version = "1.4.1.post1"
+description = "Plan timed and untimed local coding studies, launch oMLX clients and replay benchmark evidence"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "MaverickHQ"}]
+requires-python = ">=3.9"
+dependencies = []
+keywords = [
+    "local-llm", "llm-benchmark", "coding-agents", "agent-evaluation",
+    "apple-silicon", "omlx", "reproducibility", "offline-replay",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Benchmark",
+]
+
+[project.urls]
+Repository = "https://github.com/MaverickHQ/macbench"
+Documentation = "https://github.com/MaverickHQ/macbench/tree/main/docs"
+Changelog = "https://github.com/MaverickHQ/macbench/blob/main/CHANGELOG.md"
+
+[project.scripts]
+macbench = "macbench.interactive:main"
