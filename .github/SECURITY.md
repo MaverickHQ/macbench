@@ -1,11 +1,11 @@
 # Security and privacy
 
-The [offline demo](README.md#offline-demo) uses recorded responses and local temporary data. No account, model credentials or cloud connection are needed.
+The [offline demo](../README.md#offline-demo) uses recorded responses and local temporary data. No account, model credentials or cloud connection are needed.
 
 ## Interactive client sessions
 
 - `--offline` previews the client, model and working directory. `--check` verifies the executable and requests the oMLX model list on loopback. Neither starts an agent.
-- A [local session](docs/sessions.md) hands the selected project to an installed CLI. Review the executable on PATH and the project before starting. The launcher supplies the local oMLX key in the child environment. Tools and subprocesses may inherit it. Use a dedicated local key and avoid displaying or sharing environment dumps.
+- A [local session](../docs/sessions.md) hands the selected project to an installed CLI. Review the executable on PATH and the project before starting. The launcher supplies the local oMLX key in the child environment. Tools and subprocesses may inherit it. Use a dedicated local key and avoid displaying or sharing environment dumps.
 - The client can change files and use tools. Review permission prompts and check client-specific settings, network access and session retention. The benchmark sandbox and operator cleanup do not cover interactive sessions.
 - Preserve the local key and client state outside the repository. MacBench never needs model weights or credentials committed to Git.
 
@@ -30,4 +30,4 @@ Keep credentials, authorisation receipts, raw prompts, client output, private su
 
 ## Live studies
 
-Run the operator only against a trusted, separately provisioned lab. Set `MACBENCH_HOME` to a private directory outside a synced or shared project. The study journal contains private code, raw model responses and tool arguments. The publication command writes selected fields locally. Review them before sharing. Leave the host lease intact if a check reports uncertain cleanup. See [operator prerequisites](docs/studies.md).
+Run the operator only against a trusted, separately provisioned lab. Set `MACBENCH_HOME` to a private directory outside a synced or shared project. The study journal contains private code, raw model responses and tool arguments. The publication command writes selected fields locally. Review them before sharing. Leave the host lease intact if a check reports uncertain cleanup. See [operator prerequisites](../docs/studies.md).

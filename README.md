@@ -6,7 +6,7 @@
 
 **Which local coding setup would you trust with a project review and a bug fix?**
 
-[Read the article](studies/suite/SUBSTACK.md) · [Technical paper](studies/suite/PAPER.md) · [Dataset](studies/suite/DATASET.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
+[Read the article](studies/suite/SUBSTACK.md) · [Technical paper](studies/suite/PAPER.md) · [Dataset](studies/suite/DATASET.md) · [Documentation](docs/README.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
 
 </div>
 
@@ -200,8 +200,8 @@ Omit `--check` to write the two wheels and study ZIP to `dist/`. The [release gu
 
 The operator source is included for inspection and simulation. Live benchmark campaigns require a separately provisioned Mac lab, private fixtures, verified client and device settings, and owner permission. No launch credentials, model weights, personal workspaces or raw trial logs are included.
 
-See [Contributing](CONTRIBUTING.md), [security and privacy](SECURITY.md), the [changelog](CHANGELOG.md) and [how to cite MacBench](CITATION.cff).
+See [Contributing](.github/CONTRIBUTING.md), [security and privacy](.github/SECURITY.md), the [changelog](docs/CHANGELOG.md) and [how to cite MacBench](CITATION.cff).
 
 ## Licences
 
-Copyright © 2026 MaverickHQ. [MIT](LICENSE) covers the software. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original research, measurements and charts. MacBench branding is reserved and Film Atlas remains private. See [scope and attribution](RIGHTS.md).
+Copyright © 2026 MaverickHQ. [MIT](LICENSE) covers the software. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original research, measurements and charts. MacBench branding is reserved and Film Atlas remains private. See [scope and attribution](docs/RIGHTS.md).

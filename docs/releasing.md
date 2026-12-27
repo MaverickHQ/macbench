@@ -63,4 +63,4 @@ For a later snapshot, wait for verified cleanup. Use `python3 -IB tools/collect_
 
 ## Lite paper and code bundle
 
-Use `python3 -IB tools/build_suite.py` to package the [Lite paper, code and results](../studies/suite/README.md). The extracted bundle runs published.py against the fixed baseline, extension rows, rubric totals, combined CSV and dashboard. Verify SHA256SUMS at the archive root. Keep the private application out of the release and review the [licence boundaries](../RIGHTS.md). Keep the four-profile schedule and reconstructed historical subsets separate from the publication observations.
+Use `python3 -IB tools/build_suite.py` to package the [Lite paper, code and results](../studies/suite/README.md). The extracted bundle runs published.py against the fixed baseline, extension rows, rubric totals, combined CSV and dashboard. Verify SHA256SUMS at the archive root. Keep the private application out of the release and review the [licence boundaries](RIGHTS.md). Keep the four-profile schedule and reconstructed historical subsets separate from the publication observations.

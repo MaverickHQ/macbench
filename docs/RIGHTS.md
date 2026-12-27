@@ -4,7 +4,7 @@ Copyright © 2026 MaverickHQ. The following grants apply to original MaverickHQ 
 
 ## Software · MIT
 
-The [MIT licence](LICENSE) covers MacBench source code, tests, build and analysis scripts, original synthetic example code, workflow configurations and software documentation. Retain the copyright and permission notice in copies or substantial portions of the software.
+The [MIT licence](../LICENSE) covers MacBench source code, tests, build and analysis scripts, original synthetic example code, workflow configurations and software documentation. Retain the copyright and permission notice in copies or substantial portions of the software.
 
 ## Research · CC BY 4.0
 

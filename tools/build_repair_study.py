@@ -21,12 +21,16 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def archive_rights():
+    return (ROOT/"docs/RIGHTS.md").read_bytes().replace(b"(../LICENSE)", b"(LICENSE)")
+
+
 def build():
     tracked=subprocess.check_output(["git","ls-files","macbench","tools/abcbench"],cwd=ROOT,text=True)
     code=SOURCES+[p for p in tracked.splitlines() if p.endswith(".py") or p=="macbench/study/checkpoints.json"]
     data={name:(STUDY/name).read_bytes() for name in FILES}
-    for notice in ("LICENSE","RIGHTS.md"):
-        data[notice]=(ROOT/notice).read_bytes()
+    data["LICENSE"] = (ROOT/"LICENSE").read_bytes()
+    data["RIGHTS.md"] = archive_rights()
     for name in code:
         path=ROOT/name
         if path.is_symlink() or path.resolve()!=path:

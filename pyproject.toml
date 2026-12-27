@@ -28,7 +28,7 @@ classifiers = [
 [project.urls]
 Repository = "https://github.com/MaverickHQ/macbench"
 Documentation = "https://github.com/MaverickHQ/macbench/tree/main/docs"
-Changelog = "https://github.com/MaverickHQ/macbench/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/MaverickHQ/macbench/blob/main/docs/CHANGELOG.md"
 
 [project.scripts]
 macbench = "macbench.interactive:main"

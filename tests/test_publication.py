@@ -20,7 +20,7 @@ class Preview(HTMLParser):
 
 class Publication(unittest.TestCase):
     def test_local_links(self):
-        pages = [ROOT/"README.md", ROOT/"RIGHTS.md", ROOT/"studies/README.md",
+        pages = [ROOT/"README.md", *ROOT.glob("docs/*.md"), *ROOT.glob(".github/*.md"), ROOT/"studies/README.md",
                  ROOT/"docs/publication.md", *SUITE.rglob("*.md")]
         for page in pages:
             for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):

@@ -14,11 +14,16 @@ from compose import article
 def render(text):
     out = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MacBench Lite | Reading copy</title>
-<style>body{margin:3rem auto;padding:0 5%;max-width:780px;color:#152c43;font:21px/1.6 Georgia,serif}
-h1,h2{font:700 clamp(1.65rem,4vw,2.4rem)/1.15 system-ui;letter-spacing:-.03em}
-h2{font-size:1.65rem;margin-top:2.3em}img{width:100%;height:auto}
-a{color:#00685e}p:has(img){margin:2rem 0 0}p:has(img)+p{font:16px/1.5 system-ui;color:#485f74}</style><article>''']
+<title>What was I actually benchmarking? | Harvey Gill</title>
+<style>
+body{margin:2.5rem auto;padding:0 6%;max-width:700px;color:#192930;font:clamp(18px,3vw,21px)/1.62 Georgia,serif}
+header{border-top:4px solid #00685e;padding-top:14px;font:700 14px system-ui;color:#00685e;letter-spacing:.06em}
+h1,h2{font:700 clamp(34px,6vw,54px)/1.07 Georgia,serif;letter-spacing:-.035em;margin-bottom:.4em}
+h2{font-size:1.65em;margin-top:2em}img{display:block;width:100%;height:auto}
+a{color:#00685e;text-underline-offset:3px}h1+p{color:#526168;margin-top:0}
+h1+p+p{border-left:3px solid #00685e;padding-left:1em}
+p:has(img){margin:2rem -5% 0}p:has(img)+p,p:last-child{font:16px/1.5 system-ui;color:#485f74;border-bottom:1px solid #dce3e4;padding-bottom:16px}
+</style><article><header>RESEARCH ESSAYS WITH CODE &nbsp; / &nbsp; Harvey Gill</header>''']
     for block in text.strip().split('\n\n'):
         block = escape(block)
         image = re.fullmatch(r'!\[(.*?)\]\((figures/[\w.-]+\.png)\)',block)
@@ -46,4 +51,7 @@ if __name__ == '__main__':
         shutil.copyfile(STUDY/name,dest/name)
     (dest/'index.html').write_text(page)
     (dest/'SUBSTACK.md').write_text(text)
+    shutil.copyfile(ROOT/'LICENSE', dest/'LICENSE')
+    rights = (ROOT/'docs/RIGHTS.md').read_text().replace('(../LICENSE)', '(LICENSE)')
+    (dest/'RIGHTS.md').write_text(rights)
     print(dest/'index.html')

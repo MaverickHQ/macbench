@@ -67,7 +67,7 @@ An exact model ID from the oMLX listing also works. Alias matching ignores case.
 
 The launcher passes the local key in the client environment and keeps it out of arguments and generated configuration files. Codex and OpenCode state lives under `~/.macbench/clients/`, separate from the campaign journal. Treat client state and session history as private. The launcher does not change your shell’s credentials or oMLX settings.
 
-**Use trusted projects.** Clients can read project data, edit files and run shell tools. Their own configuration, logging and network behaviour still apply. Local inference alone does not isolate the project or block network access. See [security and privacy](../SECURITY.md).
+**Use trusted projects.** Clients can read project data, edit files and run shell tools. Their own configuration, logging and network behaviour still apply. Local inference alone does not isolate the project or block network access. See [security and privacy](../.github/SECURITY.md).
 
 ## Troubleshooting
 

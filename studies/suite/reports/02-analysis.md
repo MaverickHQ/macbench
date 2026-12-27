@@ -1,19 +1,21 @@
-# The fastest answer gave me the wrong number
+# 7,287
 
-If I had picked a project reviewer by speed, I would have picked GLM with Codex. It delivered a structured answer in two minutes and 15 seconds. It even supplied file references.
+That’s the number of claims GLM told me had been recorded for the second collection in Film Atlas. It took Codex and GLM just under two and a quarter minutes to produce the review. Structured output, file references, a very precise number.
 
-One detail changed my reading of the entire answer. GLM said the second collection had 7,287 recorded claims. The verification record said 328. It also dismissed screenshots that the acceptance checklist explicitly required. A developer following that advice could sign off on unfinished work.
+I went back to the verification record.
+
+328.
+
+The same review dismissed the need for screenshots. The acceptance checklist still required them. If I’d used that review to decide whether the work was finished I’d have signed off a piece of work I still had to do.
 
 ![GLM with Codex scored 4 in 134.81 seconds. Glimmer scored 10 with Codex in 404.37 seconds and 9 with OpenCode in 599.34 seconds.](../figures/02-analysis.png)
 
-*Figure 2. Only three of eight attempted reviews yielded a final submission. The other five received no score.*
+*Figure 2. Three submissions in eight starts. The five sessions that didn’t deliver a review have no grade.*
 
-I used one GPT session to check each submitted answer against the same project files. It awarded up to two points each for architecture, scope, evidence, outstanding work and practical usefulness. It could see the model and client names.
+I used a single GPT session to grade the three submissions against the project evidence. Two marks each for architecture, scope, evidence, outstanding work and practical usefulness. The judge could see which combination produced each answer.
 
-Glimmer with Codex earned full credit. Its strongest contribution was separating tests someone had already run from browser checks that still needed doing. The OpenCode answer also gave a usable plan, although it understated the number of filming-location records.
+Glimmer with Codex separated the checks that had actually run from the work that still needed doing in a browser. That distinction is worth something to me. Glimmer with OpenCode understated the filming-location count but gave me a plan I could use.
 
-I would be cautious about that one-point difference. A second reviewer could reasonably weigh the error differently. The more consequential distinction was between a review I could act on and one that would send me back through the repository to check its basic claims.
-
-Could the same configurations also change code safely? For that question I had an executable test.
+Would I defend the difference between a nine and a ten on the strength of one unblinded judge? No. I would defend going back to the file and checking the 328.
 
 [Previous report](01-client.md) · [Next report](03-repair.md) · [Rubric](../METHOD.md)

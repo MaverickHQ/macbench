@@ -4,34 +4,40 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 REPORTS = ('01-client', '02-analysis', '03-repair')
-INTRO = """# MacBench: Evaluating Local AI Coding Agents on Consumer Apple Silicon
+INTRO = """# What was I actually benchmarking?
 
-*I ran three models through three coding clients on a 32 GB Mac. The client that delivered the fastest fix left me waiting for a project review.*"""
-END = """## What I would run tomorrow
+*Three local models, three coding agents and a bug in Film Atlas.*
 
-For this project, I would start with Glimmer and Codex when I need both an explanation and a fix. If I already understand the bug and want a short repair session, I would try Glimmer with Claude Code. OpenCode completed both jobs too.
+TL;DR — I went into this thinking I would end up with a model I could run on my Mac. I’ve ended up with a rather more specific answer. For the work I tested I’d use Glimmer with Codex. Had I confined the exercise to fixing the bug I’d have chosen Glimmer with Claude Code. Same model. Same Mac. So what exactly did I measure?
 
-One reason to record the setup is easy to miss. Glimmer’s Codex review made nine requests. The largest carried 21,995 input tokens. My earlier 16K configuration would have needed to handle that request differently. I used a 32,768-token context and a 4,096-token output ceiling per response. The largest output during that review was just 1,464 tokens. A context limit and an output limit answer different questions.
+Reading back through [The World Model We Actually Built](https://harveygill.substack.com/p/the-world-model-we-actually-built), I found myself asking a familiar question. If I change the agent inside a system, how much of what I’ve observed belongs to the agent? With MacBench I’ve managed to give myself the same problem the other way round. I wanted to change the model and take the rest of the system for granted.
 
-The tests used local 4-bit checkpoints and oMLX 0.8.8 on an Apple M6. The lab requested medium reasoning and used a text-only configuration. I did not compare those choices with untouched defaults. I cannot say which setting caused the results.
+The bit I took for granted was the software I use to talk to it."""
+END = """## Was there something special about the Codex configuration?
 
-## How far would I trust this?
+I went back through the requests. Glimmer made nine calls during the Codex review. The largest request carried 21,995 input tokens. The longest response was 1,464 tokens.
 
-This was one machine, one repository and one attempt at each scheduled task. Of 27 slots, 25 started. I chose the Claude baseline after seeing earlier results and ran the other clients later in a fixed order. The 10/10 is a single GPT assessment. The original Film Atlas project is private, so readers can verify the published arithmetic but cannot independently repeat the entire evaluation from the results alone.
+I’d been considering whether I could get away with a 16K context. That particular request wouldn’t have fitted. The client would have had to leave something out, summarise it or split the work up. Which rather brings me back to the question I started with. Who decides what the model gets to see?
 
-The next comparison I would trust more would start with a new, openly licensed project, rotate client order, repeat each configuration and have a second reviewer score anonymised answers. I would change one setting at a time before recommending a context size or output allowance to anyone else.
+I’d configured a 32,768-token context, a ceiling of 4,096 output tokens per response and text only. The lab requested medium reasoning. All three 4-bit models ran through oMLX 0.8.8 on the same 32 GB Apple M6. I didn’t run a comparison against the defaults. I can describe the configuration that worked. I can’t tell you which of those settings bought me the result.
 
-The question I now ask before adopting a local model is simple. With the client I intend to use, can it hand back work I can check before I run out of time?
+## What I’ll use
 
-## Results at a glance
+For Film Atlas I’d start with Glimmer and Codex. OpenCode gave me a perfectly usable alternative, albeit with two thirds of a second to spare on the review. If I’ve already done the analysis and can express the fault as a test, I’d happily use Claude Code with Glimmer again.
 
-![25 of 27 tasks started. Eight setups qualified. Three reviews were graded and three repairs passed. Glimmer with Codex was my choice for both tasks.](figures/04-summary.png)
+![25 of 27 tasks started. Eight setups qualified. Three reviews were graded and three repairs passed.](figures/04-summary.png)
 
-*Figure 4. The two blocked tasks were excluded from the review and repair denominators. This was an exploratory empirical study.*
+*Figure 4. The denominators matter. Two tasks were blocked at qualification. The review and repair each had eight starts.*
 
-© 2026 MaverickHQ. Original research and charts licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MacBench branding is reserved. Film Atlas remains private.
+There’s a fairly substantial qualification to all of this. I chose the Claude Code baseline having seen the earlier runs. I then ran the other two clients in a fixed order. Repeat 3 and Repeat 4 are identifiers in the lab. Each cell in that first diagram represents at most one attempt. I haven’t measured how often I’d get the same answer tomorrow.
 
-[Code and benchmark data](https://github.com/MaverickHQ/macbench) · [Technical paper and methods](https://github.com/MaverickHQ/macbench/blob/v1.4.1.post1/studies/suite/PAPER.md)"""
+Film Atlas is private. I’ve published the [code and results](https://github.com/MaverickHQ/macbench) so you can check the arithmetic and see how the lab works. You can’t reconstruct the application from those files. The [paper and method](https://github.com/MaverickHQ/macbench/blob/v1.4.1.post1/studies/suite/PAPER.md) set out the limits of this exploratory study. The next useful experiment would be to repeat it on a public repository, rotate the clients and have a second person grade the anonymised reviews.
+
+The slightly uncomfortable bit is that I could have stopped after the first successful repair, published the time and the 1,014 passing checks, and every number would have been correct.
+
+I’d have made a different decision about what to use on Monday morning.
+
+© 2026 MaverickHQ. Original research and charts licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MacBench branding is reserved. Film Atlas remains private."""
 
 
 def article():

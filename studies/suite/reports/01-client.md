@@ -1,19 +1,19 @@
-# The ten-minute review that never arrived
+# The result I’d already decided I liked
 
-I almost chose a coding setup on the strength of one bug fix.
+I’d seen Glimmer do a good job with Claude Code in an earlier run. I was predisposed to like the combination. Then, in the run I’ve used as the baseline, it fixed a bug in Film Atlas in 316 seconds. All 1,014 checks passed.
 
-On my 32 GB Mac, Glimmer running through Claude Code repaired a playback bug in just over five minutes. The fix passed every check. Then I looked at the project review I had asked for in a separate session. After ten minutes, there was no final answer.
+I’d also asked it, in a separate session, to read the project and tell me what had been built, what the evidence supported and what was still outstanding.
 
-Was project analysis beyond this model? I had one useful clue. An earlier trial with a different setup had produced a strong review. I needed a way to compare the tools I might actually use at my desk.
+Ten minutes later I had nothing to read.
 
-I kept the tasks and deadlines fixed. I ran GLM, Cascade and Glimmer through two more clients, Codex and OpenCode. The clients decide how to present tools and manage a conversation. A model working through one client can have a very different experience with another.
+Now I had a problem. I’d seen it do the review before. Which result was I going to write up?
 
-![Nine configurations. Glimmer passed repair with every client. Only Codex and OpenCode returned gradeable reviews.](../figures/01-outcomes.png)
+I kept the timeout in the baseline. Then I took the same three tasks and ran GLM, Cascade and Glimmer through Codex and OpenCode as well. Claude Code, Codex and OpenCode are the clients here. The inference was local. When I say Codex I’m talking about the software selecting tools, carrying the conversation forward and passing material back to the model.
 
-*Figure 1. Each cell represents one scheduled task. GLM missed the OpenCode qualification deadline, so its next two tasks never started.*
+![Nine model and client pairs. Glimmer passed repair with every client. Codex and OpenCode returned its two gradeable reviews.](../figures/01-outcomes.png)
 
-The project was Film Atlas, a browser app for exploring connections between films. First I gave each setup three minutes to edit files and run a Node check. Next came a ten-minute, read-only project review. Finally, the agent had twenty minutes to fix one bug. A failed qualification stopped the remaining work. A review failure still allowed an independent repair.
+*Figure 1. Three minutes to edit files and run a Node check, ten to review the project, twenty to repair it. GLM timed out on the first task with OpenCode. Its other two tasks never started.*
 
-With Glimmer, Codex returned an analysis in six minutes and 44 seconds. OpenCode finished with 0.66 seconds to spare. My first impression of Glimmer came from a session that ran out of time. Now I had two answers to inspect.
+The bit that interested me was the bottom three rows. I’d held the model constant. I now had two reviews to read and three working fixes.
 
 [Next report](02-analysis.md) · [Task records](../results.csv) · [Paper](../PAPER.md)

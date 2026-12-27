@@ -1,17 +1,21 @@
-# Play and Resume should do different things
+# What did the 1,014 checks check?
 
-Choose a film, drag the timeline forward several years and press Play. Playback should start at the film’s release. Pause midway and press Resume, and it should continue from the paused year. One missing condition made those actions behave alike.
+Film Atlas lets you explore connections between films. Pick a film, drag the timeline forward a few years and press Play. Where should it start?
 
-The agent could edit only the timeline module. After it handed back its patch, the grader checked both film collections, including the years between release and the end of the timeline.
+At the year the film was released.
 
-![Accepted Glimmer repair times in seconds. Claude Code 316.07, OpenCode 351.09 and Codex 454.18.](../figures/03-repair.png)
+Now pause it at exactly the same point on the timeline and press Resume. Where should it start?
 
-*Figure 3. Three accepted patches, all from Glimmer. The 1,014 checks per patch exercise one defect.*
+At the year you paused it.
 
-Claude Code finished the repair fastest. Codex took about two minutes and 18 seconds longer. That matters if I am waiting for a patch. If I need a project review too, the Codex result looks more attractive.
+Same film, same year on the screen, two different answers. That was the bug. The agent could change one timeline module. I could then exercise that distinction across both collections and the intervening years.
 
-There is an important asymmetry here. We can inspect a passing patch against executable checks. When a session ends without handing back a patch, we learn what the developer received, but very little about the code the model might eventually have produced.
+![Play returns to release and Resume continues from pause. Glimmer passed with Claude Code in 316.07 seconds, OpenCode in 351.09 and Codex in 454.18.](../figures/03-repair.png)
 
-Cascade illustrates the problem. Claude Code reported empty context summaries. Codex reached its output allowance. OpenCode tried two continuations before reporting that the repair response was still truncated. Calling all of these coding mistakes would overstate what we observed.
+*Figure 3. Each accepted patch passed 1,014 checks. I tested one defect.*
+
+There’s a useful asymmetry here. I can tell you quite a lot about what the three accepted patches did. What can I tell you about Cascade?
+
+With Claude Code I got empty context summaries. With Codex the response exhausted its output allowance. With OpenCode two continuations still left me with a truncated response. In all three cases I was left without a usable fix. Counting those as three incorrect implementations would require me to know rather more than I do.
 
 [Previous report](02-analysis.md) · [Configuration audit](../CONFIG.md) · [Paper](../PAPER.md)

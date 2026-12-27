@@ -19,7 +19,7 @@ The four publication PNGs are fixed 2,000-pixel-wide exports. To regenerate scal
 
 ## Before sharing
 
-1. Check [licence scope](../RIGHTS.md), permissions for original task excerpts, author credit and repository visibility. Keep private review cards and the Film Atlas checkout out of Git. Review branch history and all new paths before pushing.
+1. Check [licence scope](RIGHTS.md), permissions for original task excerpts, author credit and repository visibility. Keep private review cards and the Film Atlas checkout out of Git. Review branch history and all new paths before pushing.
 2. Check the [release instructions](releasing.md). Confirm the exact Git commit, data hashes and links from an unauthenticated session after the repository is available. The article targets the configured GitHub repository and the v1.4.1.post1 paper snapshot.
 3. Open the preview in .local/research/substack. Copy the rendered article, upload the four original PNGs at the indicated positions and preserve their descriptions. Check the mobile and email previews, links, figures and captions. The local preview does not publish anything.
 4. Archive the released snapshot and cite its precise version. Keep later replications separate and disclose changes in the changelog.
