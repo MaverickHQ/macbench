@@ -2,7 +2,7 @@
 
 # MacBench Lite · publication lab
 
-[Paper](PAPER.md) · [Protocol and grading](METHOD.md) · [Configuration](experiment.json) · [Interactive results](status.html) · [Claude baseline](baseline.json)
+[Paper](PAPER.md) · [Protocol and grading](METHOD.md) · [Configuration](experiment.json) · [Interactive results](https://maverickhq.github.io/macbench/) · [Claude baseline](baseline.json)
 
 The study covers GLM, Cascade and Glimmer on three timed tasks with Claude Code, Codex and OpenCode. Repeat 3 phase A supplies the nine Claude observations. Repeat 4 identifies the six extension campaigns. The four workload profiles remain available to users.
 

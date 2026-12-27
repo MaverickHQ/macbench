@@ -6,7 +6,7 @@
 
 **Which local coding setup would you trust with a project review and a bug fix?**
 
-[Read the article](studies/suite/SUBSTACK.md) · [Technical paper](studies/suite/PAPER.md) · [Dataset](studies/suite/DATASET.md) · [Results dashboard](studies/suite/status.html) · [Documentation](docs/README.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
+[Interactive dashboard](https://maverickhq.github.io/macbench/) · [Research paper](https://maverickhq.github.io/macbench/paper.html) · [Read the essay](https://maverickhq.github.io/macbench/substack/) · [Dataset](studies/suite/DATASET.md) · [Documentation](docs/README.md) · [Run options](#compare-local-coding-models) · [Interactive CLI](#quick-start)
 
 </div>
 
@@ -28,7 +28,7 @@ The comparison covers one application, one known defect and one attempt per star
 
 ### Explore the dashboard
 
-Open [status.html](studies/suite/status.html) from a local checkout. Set your own time limits to see which recorded results would have arrived in time. To build the full offline site, reading copies and reusable figure package, run the following from the repository root with Python 3.9+.
+Open the [live dashboard](https://maverickhq.github.io/macbench/) or use [status.html](studies/suite/status.html) from a local checkout. Set your own time limits to see which recorded results would have arrived in time. To build the full offline site, reading copies and reusable figure package, run the following from the repository root with Python 3.9+.
 
 ```sh
 python3 -IB tools/research.py
