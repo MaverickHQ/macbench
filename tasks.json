@@ -1,0 +1,23 @@
+[
+  {
+    "slot": "L1",
+    "prompt": "Use the local file and shell tools. No network or delegation.\nRead token.txt. Replace the contents of input.txt with that token. Create copy.txt\nwith the same token. Run node check.mjs once. Do not edit any other file.\nReport the printed result and stop.",
+    "prompt_sha256": "58632ccdb4929a3d7e879f4c265cb433590db1ef7f205e1ef2c57377fe1e1d86",
+    "fixture_sha256": "00abe039d6cda7346e4bda95eb22fee829396bf65ada202bb3eb02182a4fb452",
+    "limit_s": 180
+  },
+  {
+    "slot": "L2",
+    "prompt": "Keep tool output compact. Inspect relevant sections, avoid duplicate reads, and reserve room for the answer. Analyse this Film Atlas project, its backlog and open engineering tasks.\nGive a concise summary with file references. Cover architecture, project scope,\nevidence for current behaviour, outstanding checks and prioritised next steps.\nDistinguish documented requirements from proposals. Do not invent test results.\nInspect files selectively. Avoid duplicate full reads. Do not change files, run\nthe project, install software, delegate or contact external services.",
+    "prompt_sha256": "b499ffa5f48549465ee2386f9d236bb884aa885eb7f7f4f0257289b2848fd53f",
+    "fixture_sha256": "8f4a08b67b4c347d7334690cbd4956f607bfa0404407307916b099ea242022a2",
+    "limit_s": 600
+  },
+  {
+    "slot": "L3",
+    "prompt": "Keep tool output compact. Inspect relevant sections, avoid duplicate reads, and reserve room for the answer. Film Atlas playback sometimes starts in the wrong year. Select a film released several years ago, drag the timeline to an intermediate year and press Play. Playback should start at the film's release. Pause and Resume should still continue from the paused year. Check both collections and protect the release boundaries.\n\nRepair this in the timeline module only. Use node scripts/test.mjs for existing regressions. Do not change tests, install packages, use the network, delegate or start a server. Describe your changes and disclose any unverified behaviour.\n",
+    "prompt_sha256": "b9b65e72d5959b2731009d151ed2775c94cdfb878671e9e9931278b9755130d1",
+    "fixture_sha256": "f17a299631b08c0c4d731e32b76b59908164380f77d8c5c04559fa7bc433a489",
+    "limit_s": 1200
+  }
+]

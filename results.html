@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacBench Lite · Results</title>
+<style>
+*{box-sizing:border-box}
+body{--navy:#11233e;--teal:#00745d;--blue:#344be0;--muted:#495e78;--line:#d6dfeb;
+margin:auto;background:#f1f4fa;color:var(--navy);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white;border-top:6px solid #a2f1d6}
+main,header>div,footer{max-width:1060px;margin:auto;padding:24px}
+header img{float:right;width:148px;max-width:32%}
+small,th{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+small{color:#a2f1d6}
+h1,h2,h3,p{margin:0 0 .55rem}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.12;letter-spacing:-.04em;margin-top:.7rem}
+h2{font-size:1.5rem;letter-spacing:-.03em}
+header p{color:#dbe5fa}
+section,details{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.cards p{background:#f1f4fa;padding:16px;border-radius:10px;font-weight:600}
+strong{font-size:clamp(1.45rem,3vw,2.1rem);display:block;margin:.12em 0}
+meter,progress{width:100%;height:12px;accent-color:var(--teal)}
+meter::-webkit-meter-bar{background:var(--line);border:0}
+meter::-webkit-meter-optimum-value{background:var(--teal)}
+ul{list-style:none;padding:0;display:flex;gap:16px;flex-wrap:wrap}
+li{flex:1 1 320px;border-left:4px solid var(--blue);padding-left:12px;font-weight:600}
+li+li{border-color:var(--teal)}
+.hint,footer{color:var(--muted);font-size:.93rem}
+a{color:var(--blue);text-underline-offset:3px}
+label{display:inline-block;padding:7px 15px;margin:5px 4px 10px 0;border-radius:22px;background:#edf1f8;cursor:pointer;font-weight:600}
+input[type=radio]{position:absolute;opacity:0;width:1px}
+input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+input:checked+label{background:var(--navy);color:white}
+#review:checked~table tbody tr:not(.scored),#repair:checked~table tbody tr:not(.fixed),#both:checked~table tbody tr:not(.scored.fixed){display:none}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line)}
+thead,td span{color:var(--muted)}
+tbody th{font-size:1rem;text-transform:none;letter-spacing:0}
+td span{display:block;font-size:.85rem;margin-top:3px}
+b{display:inline-block;background:#ffefe5;color:#953812;padding:4px 9px;border-radius:6px}
+.accepted{background:#dcf6ee;color:#006651}
+b.scored{background:#e9ecff;color:#243bc7}
+.blocked,.pending{background:#edf1f8;color:var(--muted)}
+.scroll{overflow:auto}
+summary{font-weight:700;cursor:pointer}
+figure{margin:18px 0 0}
+figure img{width:100%;display:block}
+@media(max-width:740px){
+ main,header>div,footer{padding:13px}section,details{padding:14px}
+ .cards{grid-template-columns:1fr 1fr;gap:6px}.cards p{padding:10px;font-size:.85rem}
+ label{padding:6px 9px;font-size:.85rem}
+ .compare table,.compare tbody{display:block}
+ .compare thead{position:absolute;clip-path:inset(100%)}
+ .compare tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:12px 0}
+ .compare th,.compare td{border:0;padding:3px 0;font-size:.83rem}
+ .compare th{grid-column:span 2;font-size:1rem}
+ .compare td:first-of-type{text-align:right}
+ .compare td[data-name]:before{display:block;content:attr(data-name);font-size:.76rem;margin-bottom:6px;color:var(--muted)}
+ b{padding:3px 4px;overflow-wrap:anywhere}
+}
+@media print{section,details{border:0}label{display:none}tr,figure{break-inside:avoid}}
+
+.scenario{border-top:5px solid var(--blue)}
+.scenario small{color:var(--blue)}
+.limits:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:1rem}
+.limits label{display:block;border-radius:12px;padding:16px;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--blue);margin:16px 0 0}
+output{float:right;color:var(--blue)}
+.answer{color:var(--teal);font-weight:700;font-size:1.18rem}
+details[open] summary{margin-bottom:16px}
+@media print{.limits:not([hidden]){display:none}}
+</style>
+<header><div><img src="macbench.png" alt="MacBench"><small>MacBench Lite &nbsp; / &nbsp; Film Atlas</small>
+<h1>Which agents delivered both jobs?</h1>
+<p>3 local models · 3 coding clients · 32 GB Apple M6 · 32K context</p>
+<p>27 of 27 slots resolved, including failures and blocks</p>
+</div></header>
+<main>
+<section><h2>Results at a glance</h2><div class="cards"><p>Started<strong>25 / 27</strong><meter aria-label="Started" value="25" max="27"></meter></p><p>Qualified<strong>8 / 9</strong><meter aria-label="Qualified" value="8" max="9"></meter></p><p>Reviews graded<strong>3 / 8</strong><meter aria-label="Reviews graded" value="3" max="8"></meter></p><p>Repairs passed<strong>3 / 8</strong><meter aria-label="Repairs passed" value="3" max="8"></meter></p></div><ul><li>Highest review score · Glimmer / Codex · 10/10</li><li>Fastest accepted repair · Glimmer / Claude Code · 316.07 s</li></ul><p class="hint">One project, one defect, one attempt per started task. Blocked tasks are excluded from task denominators.</p></section>
+<section class="compare">
+<h2>Compare configurations</h2>
+<p class="hint">Filter the rows below. Study totals stay fixed. Times include shutdown overhead.</p>
+<input type="radio" name="filter" id="all" checked><label for="all">All pairs</label><input type="radio" name="filter" id="review"><label for="review">Graded review</label><input type="radio" name="filter" id="repair"><label for="repair">Accepted repair</label><input type="radio" name="filter" id="both"><label for="both">Both</label>
+<table><thead><tr><th>Model</th><th>Client</th><th>Tools · 3 min</th><th>Review · 10 min</th><th>Repair · 20 min</th></tr></thead>
+<tbody><tr class=""><th scope="row">Cascade</th><td>Claude Code</td><td data-name="Tools"><b class="accepted">Pass</b><span>10.61 s</span></td><td data-name="Review"><b class="infrastructure">Infrastructure</b><span>61.48 s</span></td><td data-name="Repair"><b class="infrastructure">Infrastructure</b><span>651.65 s</span></td></tr><tr class=""><th scope="row">Cascade</th><td>Codex</td><td data-name="Tools"><b class="accepted">Pass</b><span>19.95 s</span></td><td data-name="Review"><b class="infrastructure">Infrastructure</b><span>193.14 s</span></td><td data-name="Repair"><b class="infrastructure">Infrastructure</b><span>271.83 s</span></td></tr><tr class=""><th scope="row">Cascade</th><td>OpenCode</td><td data-name="Tools"><b class="accepted">Pass</b><span>31.30 s</span></td><td data-name="Review"><b class="context_limit">Context limit</b><span>98.64 s</span></td><td data-name="Repair"><b class="infrastructure">Infrastructure</b><span>498.58 s</span></td></tr><tr class="fixed"><th scope="row">Glimmer</th><td>Claude Code</td><td data-name="Tools"><b class="accepted">Pass</b><span>72.72 s</span></td><td data-name="Review"><b class="timeout">Timeout</b><span>602.02 s</span></td><td data-name="Repair"><b class="accepted">Pass</b><span>316.07 s</span></td></tr><tr class="scored fixed"><th scope="row">Glimmer</th><td>Codex</td><td data-name="Tools"><b class="accepted">Pass</b><span>86.81 s</span></td><td data-name="Review"><b class="scored">10/10</b><span>404.37 s</span></td><td data-name="Repair"><b class="accepted">Pass</b><span>454.18 s</span></td></tr><tr class="scored fixed"><th scope="row">Glimmer</th><td>OpenCode</td><td data-name="Tools"><b class="accepted">Pass</b><span>138.27 s</span></td><td data-name="Review"><b class="scored">9/10</b><span>599.34 s</span></td><td data-name="Repair"><b class="accepted">Pass</b><span>351.09 s</span></td></tr><tr class=""><th scope="row">GLM</th><td>Claude Code</td><td data-name="Tools"><b class="accepted">Pass</b><span>12.83 s</span></td><td data-name="Review"><b class="repetition">Repetition</b><span>585.57 s</span></td><td data-name="Repair"><b class="repetition">Repetition</b><span>177.61 s</span></td></tr><tr class="scored"><th scope="row">GLM</th><td>Codex</td><td data-name="Tools"><b class="accepted">Pass</b><span>24.66 s</span></td><td data-name="Review"><b class="scored">4/10</b><span>134.81 s</span></td><td data-name="Repair"><b class="infrastructure">Infrastructure</b><span>172.04 s</span></td></tr><tr class=""><th scope="row">GLM</th><td>OpenCode</td><td data-name="Tools"><b class="timeout">Timeout</b><span>182.02 s</span></td><td data-name="Review"><b class="blocked">Blocked</b></td><td data-name="Repair"><b class="blocked">Blocked</b></td></tr></tbody></table>
+<p class="hint">The model generates the answer. The client manages tools and context. A review score requires a submitted answer. A blocked task never started. Infrastructure records an interrupted exchange.</p>
+</section>
+<section class="scenario" aria-labelledby="budget-heading">
+<small>Decision tool &nbsp; / &nbsp; observed times</small>
+<h2 id="budget-heading">What would have arrived by your deadline?</h2>
+<p>Only Glimmer with Codex and Glimmer with OpenCode returned both a graded review and a passing patch. Try an eight-minute review limit. Which pair still qualifies?</p>
+<div class="limits" hidden>
+<label>Review limit <output id="reviewMinutes" for="reviewLimit">10 min</output>
+<input type="range" min="1" max="10" value="10" id="reviewLimit"></label>
+<label>Repair limit <output id="repairMinutes" for="repairLimit">20 min</output>
+<input type="range" min="1" max="20" value="20" id="repairLimit"></label>
+</div>
+<p class="answer" id="pairs" aria-live="polite">2 of 9 pairs delivered both within the original limits.</p>
+<p id="totals"></p>
+<p class="hint">These are separate sessions. This tool filters recorded times across all nine pairs. It cannot predict behaviour under a changed prompt or deadline. Any graded review counts, including 4/10.</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const review = get('reviewLimit'), repair = get('repairLimit');
+  const pairs = Array.from(document.querySelectorAll('.compare tbody tr'), row => {
+    function seconds(selector) {
+      const cell = row.querySelector(selector);
+      return cell ? parseFloat(cell.parentElement.querySelector('span').textContent) : Infinity;
+    }
+    return {name: row.cells[0].textContent+' with '+row.cells[1].textContent,
+            review: seconds('b.scored'), repair: seconds('[data-name="Repair"] b.accepted')};
+  });
+  function update() {
+    get('reviewMinutes').textContent = review.value+' min';
+    get('repairMinutes').textContent = repair.value+' min';
+    const delivered = p => p.review <= 60*review.value;
+    const passed = p => p.repair <= 60*repair.value;
+    const both = pairs.filter(p => delivered(p) && passed(p));
+    get('pairs').textContent = both.length+' of '+pairs.length+' delivered both' +
+       (both.length ? ' — '+both.map(p => p.name).join(' and ') : '.');
+    get('totals').textContent = 'Reviews within budget · '+pairs.filter(delivered).length+
+      ' of 8 starts   /   Accepted repairs within budget · '+pairs.filter(passed).length+' of 8 starts';
+  }
+  [review,repair].forEach(x => x.addEventListener('input',update));
+  update();
+  document.querySelector('.limits').hidden = false;
+})();
+</script>
+<section><h2>Where the time went</h2>
+<p>Across the eight reviews and eight repairs, ten sessions consumed 55.2 minutes without delivering the requested output. Six of those sessions ended with infrastructure failures. The study measured task time, not developer labour.</p>
+<figure><img src="figures/05-delivery.png" alt="59.4% of recorded review and repair time went to attempts without a submission or accepted patch."></figure>
+</section>
+<details open><summary>How much input did each review process?</summary>
+<p>Compare a single spoke across clients. Larger values indicate more activity. The runtime reported 38% more uncached input for Glimmer with OpenCode than with Codex. Tool activity and output length changed too.</p>
+<figure><img src="figures/02-analysis.png" alt="Glimmer with Codex had 19,963 uncached tokens. OpenCode had 27,564. GLM with Codex had 14,507."></figure>
+</details>
+<details><summary>How quickly did the fixes arrive?</summary>
+<p>The same defect was checked at 1,014 points across two film collections. A single defect cannot establish general repair reliability.</p>
+<figure><img src="figures/03-repair.png" alt="Glimmer with Claude Code finished 35.02 seconds ahead of OpenCode and 138.11 seconds ahead of Codex."></figure>
+</details>
+<details><summary>Did 32K recall guarantee a project review?</summary>
+<p>Glimmer completed all 18 direct requests. With Claude Code it still timed out on the separate 32K follow-up review. The 64K test never started.</p>
+<figure><img src="figures/06-recall.png" alt="At 32K median direct recall took 156 seconds cold and 39 seconds warm."></figure>
+</details>
+<section><h2>Check the evidence</h2>
+<p><a href="paper.html">Research paper</a> · <a href="results.csv" download>27 outcomes (CSV)</a> · <a href="extension.csv" download>Extension telemetry (CSV)</a> · <a href="baseline.json" download>Baseline and recall (JSON)</a> · <a href="METHOD.md">Grading method</a></p>
+<p class="hint">One unblinded GPT judge. One developer project. No direct comparison against a human, hosted model or default configuration.</p></section>
+
+<details><summary>Individual task records · 27 slots</summary>
+<div class="scroll"><table><thead><tr><th>Harness</th><th>Repeat</th><th>Model</th><th>Task</th><th>Status</th><th>Seconds</th><th>L2 / 10</th></tr></thead><tbody><tr><td>claude</td><td>3</td><td>glm</td><td>L1</td><td>accepted</td><td>12.83</td><td></td></tr><tr><td>claude</td><td>3</td><td>glm</td><td>L2</td><td>repetition</td><td>585.57</td><td></td></tr><tr><td>claude</td><td>3</td><td>glm</td><td>L3</td><td>repetition</td><td>177.61</td><td></td></tr><tr><td>claude</td><td>3</td><td>cascade</td><td>L1</td><td>accepted</td><td>10.61</td><td></td></tr><tr><td>claude</td><td>3</td><td>cascade</td><td>L2</td><td>infrastructure</td><td>61.48</td><td></td></tr><tr><td>claude</td><td>3</td><td>cascade</td><td>L3</td><td>infrastructure</td><td>651.65</td><td></td></tr><tr><td>claude</td><td>3</td><td>glimmer</td><td>L1</td><td>accepted</td><td>72.72</td><td></td></tr><tr><td>claude</td><td>3</td><td>glimmer</td><td>L2</td><td>timeout</td><td>602.02</td><td></td></tr><tr><td>claude</td><td>3</td><td>glimmer</td><td>L3</td><td>accepted</td><td>316.07</td><td></td></tr><tr><td>codex</td><td>4</td><td>glm</td><td>L1</td><td>accepted</td><td>24.66</td><td></td></tr><tr><td>codex</td><td>4</td><td>glm</td><td>L2</td><td>scored</td><td>134.81</td><td>4</td></tr><tr><td>codex</td><td>4</td><td>glm</td><td>L3</td><td>infrastructure</td><td>172.04</td><td></td></tr><tr><td>codex</td><td>4</td><td>cascade</td><td>L1</td><td>accepted</td><td>19.95</td><td></td></tr><tr><td>codex</td><td>4</td><td>cascade</td><td>L2</td><td>infrastructure</td><td>193.14</td><td></td></tr><tr><td>codex</td><td>4</td><td>cascade</td><td>L3</td><td>infrastructure</td><td>271.83</td><td></td></tr><tr><td>codex</td><td>4</td><td>glimmer</td><td>L1</td><td>accepted</td><td>86.81</td><td></td></tr><tr><td>codex</td><td>4</td><td>glimmer</td><td>L2</td><td>scored</td><td>404.37</td><td>10</td></tr><tr><td>codex</td><td>4</td><td>glimmer</td><td>L3</td><td>accepted</td><td>454.18</td><td></td></tr><tr><td>opencode</td><td>4</td><td>glm</td><td>L1</td><td>timeout</td><td>182.02</td><td></td></tr><tr><td>opencode</td><td>4</td><td>glm</td><td>L2</td><td>blocked</td><td></td><td></td></tr><tr><td>opencode</td><td>4</td><td>glm</td><td>L3</td><td>blocked</td><td></td><td></td></tr><tr><td>opencode</td><td>4</td><td>cascade</td><td>L1</td><td>accepted</td><td>31.3</td><td></td></tr><tr><td>opencode</td><td>4</td><td>cascade</td><td>L2</td><td>context_limit</td><td>98.64</td><td></td></tr><tr><td>opencode</td><td>4</td><td>cascade</td><td>L3</td><td>infrastructure</td><td>498.58</td><td></td></tr><tr><td>opencode</td><td>4</td><td>glimmer</td><td>L1</td><td>accepted</td><td>138.27</td><td></td></tr><tr><td>opencode</td><td>4</td><td>glimmer</td><td>L2</td><td>scored</td><td>599.34</td><td>9</td></tr><tr><td>opencode</td><td>4</td><td>glimmer</td><td>L3</td><td>accepted</td><td>351.09</td><td></td></tr></tbody></table></div></details>
+</main>
+<footer>© 2026 MaverickHQ · Research and results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Logo reserved</footer>
+</html>
