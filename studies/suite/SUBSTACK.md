@@ -108,6 +108,6 @@ I’d also ask it to review the outstanding work. I’d keep the person who owns
 
 ## Research and code
 
-The [full paper](https://github.com/MaverickHQ/macbench/blob/main/studies/suite/PAPER.md) includes the failure analysis, memory observations and separate context tests. The [MacBench lab](https://github.com/MaverickHQ/macbench) contains the [dataset](https://github.com/MaverickHQ/macbench/tree/main/studies/suite), the grading method and an offline example. Open the results dashboard from a downloaded copy to compare the configurations against your own time budget.
+The [full paper](https://github.com/MaverickHQ/macbench/blob/v1.4.2/studies/suite/PAPER.md) includes the failure analysis, memory observations and separate context tests. The [MacBench lab](https://github.com/MaverickHQ/macbench) contains the [dataset](https://github.com/MaverickHQ/macbench/tree/v1.4.2/studies/suite), the grading method and an offline example. Download the [Research Edition](https://github.com/MaverickHQ/macbench/releases/tag/v1.4.2) and open index.html from the extracted site to compare the configurations against your own time budget.
 
 © 2026 MaverickHQ. Original research and charts licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MacBench branding is reserved. Film Atlas remains private.

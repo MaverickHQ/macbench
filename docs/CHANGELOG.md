@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.2 · MacBench Lite Research Edition
+
+- Publish the revised engineering paper, essay and interactive dashboard with retrospective deadline controls.
+- Add a six-figure kit, workload analysis and reproducible elapsed-time and recall calculations. Include a portable static site and checksummed downloads.
+- Preserve the 27 primary observations, protocol 1.4.1, scoring criteria and original release. No new model runs were added.
+- Update the pinned GitHub Actions versions and organise the documentation under docs.
+
 ## 1.4.1.post1 · MacBench Lite research release
 
 - Include the MIT notice and licence metadata in both wheels. Apply CC BY 4.0 to original research, measurements and figures. Keep branding and Film Atlas separate.

@@ -46,6 +46,6 @@ python3 -IB studies/suite/published.py
 ## Before sharing
 
 1. Check [licence scope](RIGHTS.md), permissions for original task excerpts, author credit and repository visibility. Keep private review cards and the Film Atlas checkout out of Git. Review branch history and all new paths before pushing.
-2. Check the [release instructions](releasing.md). Confirm the exact Git commit, data hashes and links from an unauthenticated session after the repository is available. The essay currently points to main. Replace the article links with the verified release tag before posting.
+2. Check the [release instructions](releasing.md). Confirm the exact Git commit, data hashes and links from an unauthenticated session after the repository is available. The essay targets v1.4.2. Verify those links after the release is public and before posting.
 3. Open the preview in .local/research/substack. Copy the rendered article, upload the four original PNGs at the indicated positions and preserve their descriptions. Check the mobile and email previews, links, figures and captions. The local preview does not publish anything.
 4. Archive the released snapshot and cite its precise version. Keep later replications separate and disclose changes in the changelog.

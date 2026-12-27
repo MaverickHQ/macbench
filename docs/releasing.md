@@ -1,4 +1,4 @@
-# Reproduce MacBench 1.4.1.post1
+# Reproduce MacBench 1.4.2
 
 Use a clean checkout with Python 3.9 or later. The build and replay use the standard library. Run these commands from the repository root.
 
@@ -8,32 +8,34 @@ python3 -B tools/build_release.py --check
 python3 -B tools/build_release.py
 ```
 
-The check builds in temporary storage. The final command writes these files under `dist/` and refuses to replace different files. On a Mac, compare the results against the [recorded digests](1.4.1.post1.sha256).
+The check builds in temporary storage. The final command writes these files under `dist/` and refuses to replace different files. On a Mac, compare the results against the [recorded digests](1.4.2.sha256).
 
 ```sh
-(cd dist && shasum -a 256 -c 1.4.1.post1.sha256)
+(cd dist && shasum -a 256 -c 1.4.2.sha256)
 ```
 
 | File | Intended use |
 | --- | --- |
-| `macbench-1.4.1.post1-py3-none-any.whl` | Interactive launcher, recorded controls and reports |
-| `macbench_operator-1.4.1.post1-py3-none-any.whl` | Reader plus operator components for a separately provisioned Mac |
+| `macbench-1.4.2-py3-none-any.whl` | Interactive launcher, recorded controls and reports |
+| `macbench_operator-1.4.2-py3-none-any.whl` | Reader plus operator components for a separately provisioned Mac |
 | `MacBench-Cascade-study.zip` | Article, aggregate inputs and standalone replay |
-| `1.4.1.post1.sha256` | Expected digests for the three files above |
+| `1.4.2.sha256` | Expected digests for the three files above |
 
-The 1.4.1.post1 wheels add MIT metadata and the licence notice. The original [1.4.1 checksums](1.4.1.sha256) remain archived. The 1.4.1 wheels added study plans, context estimates and dataset tools alongside the frozen 1.2.0 benchmark core. The Cascade study ZIP is unchanged. To reproduce the earlier wheels, use a separate checkout of the `v1.2.0` tag and its [original digests](1.2.0.sha256). Live campaign authority stays with the separately provisioned Mac lab.
+The 1.4.2 Research Edition preserves the [1.4.1.post1 artefacts](1.4.1.post1.sha256) and original measurements. The CLI reports the distribution version 1.4.2. The study protocol remains 1.4.1 so existing campaign identifiers and frozen records remain valid. Build the separate research assets following the [publication guide](publication.md).
+
+The 1.4.1.post1 wheels added MIT metadata and the licence notice. The original [1.4.1 checksums](1.4.1.sha256) remain archived. The 1.4.1 wheels added study plans, context estimates and dataset tools alongside the frozen 1.2.0 benchmark core. The Cascade study ZIP is unchanged. To reproduce the earlier wheels, use a separate checkout of the `v1.2.0` tag and its [original digests](1.2.0.sha256). Live campaign authority stays with the separately provisioned Mac lab.
 
 ## Install the reader
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps dist/macbench-1.4.1.post1-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps dist/macbench-1.4.2-py3-none-any.whl
 .venv/bin/macbench --version
 .venv/bin/macbench claude glimmer . --offline
 .venv/bin/macbench doctor --target reader
 ```
 
-Expect version `1.4.1.post1`. The reader can report ready and still display a live hold. Install the operator only in its own environment. Both distributions use the same import and command names. [Local sessions](sessions.md) explains client and server setup.
+Expect version `1.4.2`. The reader can report ready and still display a live hold. Install the operator only in its own environment. Both distributions use the same import and command names. [Local sessions](sessions.md) explains client and server setup.
 
 ## Before publishing a revision
 

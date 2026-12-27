@@ -9,7 +9,7 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/build_release.py --check
 ```
 
-For a focused run, use a pattern such as `python3 -B -m unittest discover -s tests -p 'test_scoring.py'`. The release check also compares exact bytes with the recorded 1.4.1.post1 digests. A change to a packaged file will break that comparison until reviewed as a new release.
+For a focused run, use a pattern such as `python3 -B -m unittest discover -s tests -p 'test_scoring.py'`. The release check also compares exact bytes with the recorded 1.4.2 digests. A change to a packaged file will break that comparison until reviewed as a new release.
 
 The interactive command lives under `macbench/interactive/`. Use `./bin/macbench` to exercise the combined CLI from a checkout. Test launch arguments with synthetic settings and mock transports. Keep real credentials and inference out of CI.
 

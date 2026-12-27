@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 READER=('__init__','__main__','board','adapters','analysis','cli','commands','journal','planner',
         'profiles','proof','protocol','readiness','measure','results','sample','signals','verdict')
 OPERATOR=('backup','engine','host','control','resources','store','consent','pilot','operator','transport','device','grading','repair')
-VERSION='1.4.1.post1'
+VERSION='1.4.2'
 
 
 def build(role,output):

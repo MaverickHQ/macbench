@@ -32,8 +32,8 @@ jobs:
         run: python -B -m unittest discover -s tests -v
       - name: Verify Lite paper and source bundle
         run: python -IB tools/build_suite.py
-      - name: Build the article preview
-        run: python -IB tools/substack.py
+      - name: Build the paper, article and static site
+        run: python -IB tools/research.py
       - name: Build both wheels and replay the study
         run: python -B tools/build_release.py
       - name: Smoke-test the installed reader away from the source tree

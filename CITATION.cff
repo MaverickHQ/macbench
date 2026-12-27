@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "MaverickHQ"
 license: MIT
-version: "1.4.1.post1"
+version: "1.4.2"
 repository-code: "https://github.com/MaverickHQ/macbench"
 abstract: >-
   MacBench launches local coding clients through oMLX and evaluates recorded

@@ -9,8 +9,9 @@ import sys
 from . import omlx
 
 # Historical journal and ABC campaign identifiers use the protocol version.
+# Study protocol version is part of the frozen campaign identity.
 VERSION = "1.4.1"
-RELEASE = "1.4.1.post1"
+RELEASE = "1.4.2"
 CLIENTS = ("claude", "codex", "opencode")
 MODELS = {
     "glm": "GLM-4.7-Flash-4bit",
